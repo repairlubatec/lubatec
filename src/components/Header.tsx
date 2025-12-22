@@ -19,10 +19,10 @@ const Header = () => {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-md border-b border-border">
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16 md:h-20">
+        <div className="flex items-center justify-between h-20 md:h-24">
           {/* Logo */}
-          <a href="#home" className="flex items-center gap-2">
-            <img src={lubatecLogo} alt="Lubatec" className="h-10 md:h-12 w-auto" />
+          <a href="#home" className="flex items-center gap-2 py-2">
+            <img src={lubatecLogo} alt="Lubatec - Soluções Empresariais e Digitais" className="h-16 md:h-20 w-auto object-contain" />
           </a>
 
           {/* Desktop Navigation */}
