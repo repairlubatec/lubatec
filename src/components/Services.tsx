@@ -1,5 +1,5 @@
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Smartphone, Globe, Lightbulb, Building2, Package } from 'lucide-react';
+import { Smartphone, Globe, Lightbulb, Building2, Package, ShoppingCart, CalendarCheck, Palette } from 'lucide-react';
 
 const Services = () => {
   const { t } = useLanguage();
@@ -14,6 +14,21 @@ const Services = () => {
       icon: Globe,
       titleKey: 'services.websites.title',
       descKey: 'services.websites.description',
+    },
+    {
+      icon: ShoppingCart,
+      titleKey: 'services.ecommerce.title',
+      descKey: 'services.ecommerce.description',
+    },
+    {
+      icon: CalendarCheck,
+      titleKey: 'services.booking.title',
+      descKey: 'services.booking.description',
+    },
+    {
+      icon: Palette,
+      titleKey: 'services.graphics.title',
+      descKey: 'services.graphics.description',
     },
     {
       icon: Lightbulb,
@@ -46,13 +61,11 @@ const Services = () => {
         </div>
 
         {/* Services Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-          {services.map((service, index) => (
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
+          {services.map((service) => (
             <div
               key={service.titleKey}
-              className={`group relative p-8 rounded-2xl bg-card border border-border hover:border-primary/30 transition-all duration-300 hover-lift ${
-                index === 4 ? 'lg:col-start-2' : ''
-              }`}
+              className="group relative p-8 rounded-2xl bg-card border border-border hover:border-primary/30 transition-all duration-300 hover-lift"
             >
               {/* Icon */}
               <div className="w-16 h-16 rounded-2xl bg-accent flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">

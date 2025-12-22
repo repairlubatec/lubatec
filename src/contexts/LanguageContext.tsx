@@ -47,6 +47,12 @@ const translations: Record<Language, Record<string, string>> = {
     'services.business.description': 'Sistemas integrados de gestão empresarial, ERP e automação de processos.',
     'services.software.title': 'Venda de Softwares',
     'services.software.description': 'Licenciamento e distribuição de software de qualidade para empresas.',
+    'services.ecommerce.title': 'Lojas Virtuais',
+    'services.ecommerce.description': 'Criação de lojas online completas com gestão de produtos, pagamentos e entregas.',
+    'services.booking.title': 'Sites de Agendamentos',
+    'services.booking.description': 'Plataformas de agendamento online para clínicas, salões, consultórios e serviços.',
+    'services.graphics.title': 'Criações Gráficas',
+    'services.graphics.description': 'Design de logotipos, identidade visual, materiais de marketing e peças gráficas.',
 
     // Companies
     'companies.title': 'Empresas do Grupo',
@@ -109,6 +115,12 @@ const translations: Record<Language, Record<string, string>> = {
     'services.business.description': 'Integrated business management systems, ERP, and process automation.',
     'services.software.title': 'Software Sales',
     'services.software.description': 'Quality software licensing and distribution for businesses.',
+    'services.ecommerce.title': 'E-commerce Stores',
+    'services.ecommerce.description': 'Complete online stores with product management, payments, and delivery systems.',
+    'services.booking.title': 'Booking Websites',
+    'services.booking.description': 'Online scheduling platforms for clinics, salons, offices, and services.',
+    'services.graphics.title': 'Graphic Design',
+    'services.graphics.description': 'Logo design, visual identity, marketing materials, and graphic pieces.',
 
     // Companies
     'companies.title': 'Our Companies',
