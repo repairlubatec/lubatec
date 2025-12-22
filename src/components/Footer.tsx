@@ -26,7 +26,7 @@ const Footer = () => {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand */}
           <div className="lg:col-span-2">
-            <img src={lubatecLogo} alt="Lubatec" className="h-12 mb-6 brightness-0 invert" />
+            <img src={lubatecLogo} alt="Lubatec - Soluções Empresariais e Digitais" className="h-24 mb-6 brightness-0 invert object-contain" />
             <p className="text-background/70 mb-6 max-w-md leading-relaxed">
               {t('footer.description')}
             </p>
