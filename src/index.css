@@ -98,6 +98,10 @@
   html {
     scroll-behavior: smooth;
   }
+a[href*="lovable.dev"],
+img[src*="lovable"] {
+  display: none !important;
+}
 
   body {
     @apply bg-background text-foreground antialiased;
