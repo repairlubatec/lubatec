@@ -59,6 +59,9 @@ const translations: Record<Language, Record<string, string>> = {
     'companies.subtitle': 'Marcas que fazem parte da Lubatec',
     'companies.empregaja.description': 'Plataforma digital de emprego que conecta profissionais a oportunidades em Angola.',
     'companies.metafit.description': 'Soluções digitais inovadoras voltadas para nutrição e bem-estar.',
+    'companies.shekinah.description': 'Aplicativo devocional cristão com conteúdos bíblicos e orações diárias.',
+    'companies.ruralpro.description': 'Plataforma de gestão agrícola para produtores rurais angolanos.',
+    'companies.metafitpro.description': 'Aplicativo profissional de fitness e treinos personalizados.',
 
     // Contact
     'contact.title': 'Entre em Contato',
@@ -127,6 +130,9 @@ const translations: Record<Language, Record<string, string>> = {
     'companies.subtitle': 'Brands that are part of Lubatec',
     'companies.empregaja.description': 'Digital employment platform connecting professionals to opportunities in Angola.',
     'companies.metafit.description': 'Innovative digital solutions focused on nutrition and wellness.',
+    'companies.shekinah.description': 'Christian devotional app with biblical content and daily prayers.',
+    'companies.ruralpro.description': 'Agricultural management platform for Angolan rural producers.',
+    'companies.metafitpro.description': 'Professional fitness app with personalized workout plans.',
 
     // Contact
     'contact.title': 'Get in Touch',
