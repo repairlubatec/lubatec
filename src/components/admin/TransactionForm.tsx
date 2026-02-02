@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogPortal, DialogOverlay } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -83,10 +83,12 @@ const TransactionForm = ({ apps, categories }: TransactionFormProps) => {
           Nova Transação
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle>Adicionar Transação</DialogTitle>
-        </DialogHeader>
+      <DialogPortal>
+        <DialogOverlay />
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Adicionar Transação</DialogTitle>
+          </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Type */}
           <div className="grid grid-cols-2 gap-2">
@@ -194,9 +196,10 @@ const TransactionForm = ({ apps, categories }: TransactionFormProps) => {
             disabled={createTransaction.isPending}
           >
             {createTransaction.isPending ? 'Salvando...' : 'Salvar Transação'}
-          </Button>
-        </form>
-      </DialogContent>
+            </Button>
+          </form>
+        </DialogContent>
+      </DialogPortal>
     </Dialog>
   );
 };
