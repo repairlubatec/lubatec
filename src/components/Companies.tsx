@@ -1,49 +1,70 @@
 import { useLanguage } from '@/contexts/LanguageContext';
 import empregajaLogo from '@/assets/empregaja-logo.png';
-import metafitLogo from '@/assets/metafit-logo.png';
-import shekinahLogo from '@/assets/shekinah-logo.png';
-import ruralproLogo from '@/assets/ruralpro-logo.png';
-import metafitProLogo from '@/assets/metafit-pro-logo.png';
+import { useApps } from '@/hooks/useFinancialData';
+import AppIcon from '@/components/admin/AppIcon';
 
 const Companies = () => {
   const { t, language } = useLanguage();
+  const { data: apps = [] } = useApps();
 
-  const companies = [
+  const appMeta: Record<
+    string,
     {
+      descKey?: string;
+      bgClass: string;
+    }
+  > = {
+    shekinah: {
+      descKey: 'companies.shekinah.description',
+      bgClass: 'bg-gradient-to-br from-purple-50 to-violet-50',
+    },
+    'metafit-nutri': {
+      descKey: 'companies.metafit.description',
+      bgClass: 'bg-gradient-to-br from-sky-50 to-cyan-50',
+    },
+    ruralpro: {
+      descKey: 'companies.ruralpro.description',
+      bgClass: 'bg-gradient-to-br from-green-50 to-emerald-50',
+    },
+    'metafit-pro': {
+      descKey: 'companies.metafitpro.description',
+      bgClass: 'bg-gradient-to-br from-blue-50 to-indigo-50',
+    },
+  };
+
+  const companies: Array<
+    {
+      key: string;
+      name: string;
+      descKey?: string;
+      bgClass: string;
+      hasApps: boolean;
+    } & (
+      | { kind: 'static'; logo: string }
+      | { kind: 'app'; iconName: string }
+    )
+  > = [
+    {
+      kind: 'static',
+      key: 'empregaja',
       logo: empregajaLogo,
       name: 'EmpregaJá',
       descKey: 'companies.empregaja.description',
       bgClass: 'bg-gradient-to-br from-amber-50 to-orange-50',
       hasApps: true,
     },
-    {
-      logo: metafitLogo,
-      name: 'Metafit Nutri',
-      descKey: 'companies.metafit.description',
-      bgClass: 'bg-gradient-to-br from-sky-50 to-cyan-50',
-      hasApps: true,
-    },
-    {
-      logo: shekinahLogo,
-      name: 'Deus Vivo Shekinah',
-      descKey: 'companies.shekinah.description',
-      bgClass: 'bg-gradient-to-br from-purple-50 to-violet-50',
-      hasApps: true,
-    },
-    {
-      logo: ruralproLogo,
-      name: 'RuralPro',
-      descKey: 'companies.ruralpro.description',
-      bgClass: 'bg-gradient-to-br from-green-50 to-emerald-50',
-      hasApps: true,
-    },
-    {
-      logo: metafitProLogo,
-      name: 'Metafit Pro',
-      descKey: 'companies.metafitpro.description',
-      bgClass: 'bg-gradient-to-br from-blue-50 to-indigo-50',
-      hasApps: true,
-    },
+    ...apps.map((app) => {
+      const meta = appMeta[app.icon_name] ?? { bgClass: 'bg-card' };
+      return {
+        kind: 'app' as const,
+        key: app.id,
+        iconName: app.icon_name,
+        name: app.name,
+        descKey: meta.descKey,
+        bgClass: meta.bgClass,
+        hasApps: true,
+      };
+    }),
   ];
 
   const availableText = language === 'pt' ? 'Disponível em' : 'Available on';
@@ -65,17 +86,21 @@ const Companies = () => {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {companies.map((company) => (
             <div
-              key={company.name}
+              key={company.key}
               className={`group relative p-6 rounded-2xl ${company.bgClass} border border-border/50 hover:shadow-card transition-all duration-300`}
             >
               {/* Logo */}
               <div className="flex justify-center mb-4">
                 <div className="w-24 h-24 flex items-center justify-center bg-card rounded-xl shadow-sm p-3 group-hover:scale-105 transition-transform duration-300">
-                  <img
-                    src={company.logo}
-                    alt={company.name}
-                    className="max-w-full max-h-full object-contain"
-                  />
+                  {company.kind === 'static' ? (
+                    <img
+                      src={company.logo}
+                      alt={company.name}
+                      className="max-w-full max-h-full object-contain"
+                    />
+                  ) : (
+                    <AppIcon iconName={company.iconName} size="lg" />
+                  )}
                 </div>
               </div>
 
@@ -85,7 +110,7 @@ const Companies = () => {
                   {company.name}
                 </h3>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-                  {t(company.descKey)}
+                  {company.descKey ? t(company.descKey) : language === 'pt' ? 'Aplicativo' : 'App'}
                 </p>
 
                 {/* App Store Badges */}
