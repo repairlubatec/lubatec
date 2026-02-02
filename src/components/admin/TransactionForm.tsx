@@ -1,5 +1,12 @@
 import { useState } from 'react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogPortal, DialogOverlay } from '@/components/ui/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -16,10 +23,12 @@ interface TransactionFormProps {
   categories: ExpenseCategory[];
 }
 
+const NO_APP_VALUE = '__none__';
+
 const TransactionForm = ({ apps, categories }: TransactionFormProps) => {
   const [open, setOpen] = useState(false);
   const [type, setType] = useState<'expense' | 'income'>('expense');
-  const [appId, setAppId] = useState<string>('');
+  const [appId, setAppId] = useState<string>(NO_APP_VALUE);
   const [categoryId, setCategoryId] = useState<string>('');
   const [description, setDescription] = useState('');
   const [amount, setAmount] = useState('');
@@ -45,7 +54,7 @@ const TransactionForm = ({ apps, categories }: TransactionFormProps) => {
 
     try {
       await createTransaction.mutateAsync({
-        app_id: appId || null,
+        app_id: appId === NO_APP_VALUE ? null : appId,
         category_id: categoryId,
         description,
         amount: parseFloat(amount),
@@ -60,7 +69,7 @@ const TransactionForm = ({ apps, categories }: TransactionFormProps) => {
       });
 
       // Reset form
-      setAppId('');
+      setAppId(NO_APP_VALUE);
       setCategoryId('');
       setDescription('');
       setAmount('');
@@ -83,12 +92,13 @@ const TransactionForm = ({ apps, categories }: TransactionFormProps) => {
           Nova Transação
         </Button>
       </DialogTrigger>
-      <DialogPortal>
-        <DialogOverlay />
-        <DialogContent className="sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle>Adicionar Transação</DialogTitle>
-          </DialogHeader>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle>Adicionar Transação</DialogTitle>
+          <DialogDescription>
+            Registre um gasto ou ganho e ele aparecerá no dashboard.
+          </DialogDescription>
+        </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Type */}
           <div className="grid grid-cols-2 gap-2">
@@ -124,7 +134,7 @@ const TransactionForm = ({ apps, categories }: TransactionFormProps) => {
                 <SelectValue placeholder="Selecione um app" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">Nenhum</SelectItem>
+                <SelectItem value={NO_APP_VALUE}>Nenhum</SelectItem>
                 {apps.map(app => (
                   <SelectItem key={app.id} value={app.id}>
                     <div className="flex items-center gap-2">
@@ -198,8 +208,7 @@ const TransactionForm = ({ apps, categories }: TransactionFormProps) => {
             {createTransaction.isPending ? 'Salvando...' : 'Salvar Transação'}
             </Button>
           </form>
-        </DialogContent>
-      </DialogPortal>
+      </DialogContent>
     </Dialog>
   );
 };
