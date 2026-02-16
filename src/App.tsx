@@ -8,6 +8,7 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import AdminLogin from "./pages/AdminLogin";
 import AdminFinanceiro from "./pages/AdminFinanceiro";
+import AppLanding from "./pages/AppLanding";
 
 const queryClient = new QueryClient();
 
@@ -20,6 +21,7 @@ const App = () => (
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Index />} />
+            <Route path="/apps/:slug" element={<AppLanding />} />
             <Route path="/admin" element={<AdminLogin />} />
             <Route path="/admin/financeiro" element={<AdminFinanceiro />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
