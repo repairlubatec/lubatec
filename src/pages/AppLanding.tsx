@@ -4,6 +4,7 @@ import { getAppBySlug } from '@/data/appSalesData';
 import AppLandingHero from '@/components/app-landing/AppLandingHero';
 import AppLandingFeatures from '@/components/app-landing/AppLandingFeatures';
 import AppLandingScreenshot from '@/components/app-landing/AppLandingScreenshot';
+import AppLandingMission from '@/components/app-landing/AppLandingMission';
 import AppLandingPricing from '@/components/app-landing/AppLandingPricing';
 import AppLandingTestimonials from '@/components/app-landing/AppLandingTestimonials';
 import AppLandingCTA from '@/components/app-landing/AppLandingCTA';
@@ -40,12 +41,11 @@ const AppLanding = () => {
             <span className="font-heading font-bold text-foreground">{app.name}</span>
           </div>
           <div className="flex gap-2">
-            <a href={app.playStoreUrl} className="hidden sm:flex items-center gap-1.5 bg-foreground text-background px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-foreground/90 transition-colors">
-              Play Store
-            </a>
-            <a href={app.appStoreUrl} className="hidden sm:flex items-center gap-1.5 bg-foreground text-background px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-foreground/90 transition-colors">
-              App Store
-            </a>
+            {app.appStoreUrl && app.appStoreUrl !== '#' && (
+              <a href={app.appStoreUrl} target="_blank" rel="noopener noreferrer" className="hidden sm:flex items-center gap-1.5 bg-foreground text-background px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-foreground/90 transition-colors">
+                App Store {app.paidPrice ? `— ${app.paidPrice}` : ''}
+              </a>
+            )}
           </div>
         </div>
       </nav>
@@ -54,6 +54,7 @@ const AppLanding = () => {
         <AppLandingHero app={app} language={language} />
         <AppLandingFeatures app={app} language={language} />
         <AppLandingScreenshot app={app} language={language} />
+        <AppLandingMission app={app} language={language} />
         <AppLandingPricing app={app} language={language} />
         <AppLandingTestimonials app={app} language={language} />
         <AppLandingCTA app={app} language={language} />
