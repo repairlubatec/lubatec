@@ -3,12 +3,18 @@ import screenshotShekinah from '@/assets/screenshot-shekinah.jpg';
 import screenshotRuralPro from '@/assets/screenshot-ruralpro.jpg';
 import screenshotMetafitPro from '@/assets/screenshot-metafit-pro.jpg';
 import screenshotEmpregaja from '@/assets/screenshot-empregaja.jpg';
+import screenshotBibleMaster from '@/assets/screenshot-bible-master.jpg';
+import screenshotD3cide4Me from '@/assets/screenshot-d3cide4me.jpg';
+import screenshotBrainlytics from '@/assets/screenshot-brainlytics.jpg';
 
 import metafitNutriLogo from '@/assets/metafit-nutri-logo.png';
 import shekinahLogo from '@/assets/shekinah-logo.png';
 import ruralproLogo from '@/assets/ruralpro-logo.png';
 import metafitProLogo from '@/assets/metafit-pro-logo.png';
 import empregajaLogo from '@/assets/empregaja-logo.png';
+import bibleMasterLogo from '@/assets/bible-master-logo.png';
+import d3cide4meLogo from '@/assets/d3cide4me-logo.png';
+import brainlyticsLogo from '@/assets/brainlytics-logo.png';
 
 export interface AppFeature {
   icon: string;
@@ -43,6 +49,9 @@ export interface AppSalesData {
   textColor: string;
   playStoreUrl: string;
   appStoreUrl: string;
+  playStoreComingSoon?: boolean;
+  missionStatement?: { pt: string; en: string };
+  paidPrice?: string;
   features: AppFeature[];
   plans: AppPlan[];
   testimonials: AppTestimonial[];
@@ -50,28 +59,68 @@ export interface AppSalesData {
 
 export const appsData: AppSalesData[] = [
   {
+    slug: 'bible-master-global',
+    name: 'Bible Master Global',
+    logo: bibleMasterLogo,
+    tagline: {
+      pt: 'Domine a Palavra de Deus',
+      en: 'Master the Word of God',
+    },
+    description: {
+      pt: 'Estude a Bíblia de forma interactiva com quizzes, planos de leitura e ferramentas de estudo cristão. Cada compra apoia projectos cristãos em Angola e África.',
+      en: 'Study the Bible interactively with quizzes, reading plans and Christian study tools. Every purchase supports Christian projects in Angola and Africa.',
+    },
+    screenshot: screenshotBibleMaster,
+    colorFrom: 'from-amber-600',
+    colorTo: 'to-blue-900',
+    textColor: 'text-amber-600',
+    playStoreUrl: '#',
+    appStoreUrl: 'https://apps.apple.com/app/id6758952421',
+    playStoreComingSoon: true,
+    paidPrice: '$1.99',
+    missionStatement: {
+      pt: '100% do valor arrecadado através de compras na Apple Store é investido na totalidade para projectos cristãos em Angola e África. Ao adquirir este app, está a contribuir directamente para a expansão do evangelho e o desenvolvimento de comunidades cristãs no continente africano.',
+      en: '100% of all revenue generated through Apple Store purchases is fully invested in Christian projects in Angola and Africa. By purchasing this app, you are directly contributing to the expansion of the gospel and the development of Christian communities across the African continent.',
+    },
+    features: [
+      { icon: 'BookOpen', title: { pt: 'Quizzes Bíblicos', en: 'Bible Quizzes' }, description: { pt: 'Teste o seu conhecimento bíblico com centenas de perguntas.', en: 'Test your Bible knowledge with hundreds of questions.' } },
+      { icon: 'GraduationCap', title: { pt: 'Planos de Estudo', en: 'Study Plans' }, description: { pt: 'Planos estruturados para aprofundar o estudo bíblico.', en: 'Structured plans to deepen Bible study.' } },
+      { icon: 'Globe', title: { pt: 'Múltiplos Idiomas', en: 'Multiple Languages' }, description: { pt: 'Disponível em português, inglês e francês.', en: 'Available in Portuguese, English and French.' } },
+      { icon: 'Heart', title: { pt: 'Missão Social', en: 'Social Mission' }, description: { pt: 'Cada compra financia projectos cristãos em África.', en: 'Every purchase funds Christian projects in Africa.' } },
+    ],
+    plans: [
+      { name: { pt: 'App Completo', en: 'Full App' }, price: '$1.99', period: { pt: 'pagamento único', en: 'one-time payment' }, highlighted: true, features: [{ pt: 'Acesso completo ao app', en: 'Full app access' }, { pt: 'Todos os quizzes', en: 'All quizzes' }, { pt: 'Planos de estudo', en: 'Study plans' }, { pt: '100% para projectos cristãos', en: '100% to Christian projects' }] },
+    ],
+    testimonials: [
+      { name: 'Pastor David', role: { pt: 'Líder Eclesiástico', en: 'Church Leader' }, text: { pt: 'Uma ferramenta extraordinária para ensinar a Palavra. E o melhor: cada compra ajuda projectos cristãos em África!', en: 'An extraordinary tool for teaching the Word. And the best part: every purchase helps Christian projects in Africa!' }, rating: 5 },
+      { name: 'Grace M.', role: { pt: 'Missionária', en: 'Missionary' }, text: { pt: 'Uso nas nossas missões em Angola. Os quizzes tornam o estudo bíblico divertido e acessível.', en: 'I use it in our missions in Angola. Quizzes make Bible study fun and accessible.' }, rating: 5 },
+      { name: 'John K.', role: { pt: 'Estudante de Teologia', en: 'Theology Student' }, text: { pt: 'O melhor investimento que fiz. $1.99 que mudam vidas em África.', en: 'The best investment I made. $1.99 that changes lives in Africa.' }, rating: 5 },
+    ],
+  },
+  {
     slug: 'metafit-nutri',
-    name: 'Metafit Nutri',
+    name: 'MetaFit Nutri',
     logo: metafitNutriLogo,
     tagline: {
       pt: 'A sua nutrição inteligente',
       en: 'Your smart nutrition',
     },
     description: {
-      pt: 'Acompanhe sua alimentação, conte calorias e alcance seus objetivos nutricionais com o Metafit Nutri. O app mais completo de nutrição em Angola.',
-      en: 'Track your diet, count calories and reach your nutritional goals with Metafit Nutri. The most complete nutrition app in Angola.',
+      pt: 'Acompanhe sua alimentação, conte calorias e alcance seus objectivos nutricionais com o MetaFit Nutri. O app mais completo de nutrição em Angola.',
+      en: 'Track your diet, count calories and reach your nutritional goals with MetaFit Nutri. The most complete nutrition app in Angola.',
     },
     screenshot: screenshotMetafitNutri,
     colorFrom: 'from-sky-500',
     colorTo: 'to-cyan-500',
     textColor: 'text-sky-600',
     playStoreUrl: '#',
-    appStoreUrl: '#',
+    appStoreUrl: 'https://apps.apple.com/app/id6759561605',
+    playStoreComingSoon: true,
     features: [
       { icon: 'Apple', title: { pt: 'Contador de Calorias', en: 'Calorie Counter' }, description: { pt: 'Registe refeições e acompanhe sua ingestão calórica diária.', en: 'Log meals and track your daily calorie intake.' } },
       { icon: 'ChartLine', title: { pt: 'Planos Alimentares', en: 'Meal Plans' }, description: { pt: 'Planos personalizados criados por nutricionistas.', en: 'Personalized plans created by nutritionists.' } },
       { icon: 'Bell', title: { pt: 'Lembretes', en: 'Reminders' }, description: { pt: 'Notificações para refeições e hidratação.', en: 'Notifications for meals and hydration.' } },
-      { icon: 'Target', title: { pt: 'Metas Personalizadas', en: 'Custom Goals' }, description: { pt: 'Defina objetivos de peso, macros e nutrientes.', en: 'Set weight, macro and nutrient goals.' } },
+      { icon: 'Target', title: { pt: 'Metas Personalizadas', en: 'Custom Goals' }, description: { pt: 'Defina objectivos de peso, macros e nutrientes.', en: 'Set weight, macro and nutrient goals.' } },
     ],
     plans: [
       { name: { pt: 'Gratuito', en: 'Free' }, price: '0 Kz', period: { pt: '/mês', en: '/month' }, features: [{ pt: 'Registro de refeições', en: 'Meal logging' }, { pt: 'Contador básico', en: 'Basic counter' }, { pt: 'Receitas limitadas', en: 'Limited recipes' }] },
@@ -79,14 +128,14 @@ export const appsData: AppSalesData[] = [
       { name: { pt: 'Anual', en: 'Annual' }, price: '20.000 Kz', period: { pt: '/ano', en: '/year' }, features: [{ pt: 'Tudo do Premium', en: 'Everything in Premium' }, { pt: 'Economia de 40%', en: '40% savings' }, { pt: 'Acesso antecipado', en: 'Early access' }] },
     ],
     testimonials: [
-      { name: 'Ana M.', role: { pt: 'Estudante', en: 'Student' }, text: { pt: 'Perdi 8kg em 3 meses usando o Metafit Nutri. Muito fácil de usar!', en: 'I lost 8kg in 3 months using Metafit Nutri. Very easy to use!' }, rating: 5 },
+      { name: 'Ana M.', role: { pt: 'Estudante', en: 'Student' }, text: { pt: 'Perdi 8kg em 3 meses usando o MetaFit Nutri. Muito fácil de usar!', en: 'I lost 8kg in 3 months using MetaFit Nutri. Very easy to use!' }, rating: 5 },
       { name: 'Carlos S.', role: { pt: 'Atleta', en: 'Athlete' }, text: { pt: 'Excelente para controlar macros e nutrientes antes das competições.', en: 'Excellent for tracking macros before competitions.' }, rating: 5 },
       { name: 'Maria J.', role: { pt: 'Mãe', en: 'Mother' }, text: { pt: 'Agora consigo planear refeições saudáveis para toda a família.', en: 'Now I can plan healthy meals for the whole family.' }, rating: 4 },
     ],
   },
   {
     slug: 'deus-vivo-shekinah',
-    name: 'Deus Vivo Shekinah',
+    name: 'Igreja Deus Vivo Shekinah',
     logo: shekinahLogo,
     tagline: {
       pt: 'Sua fé mais perto de Deus',
@@ -101,7 +150,8 @@ export const appsData: AppSalesData[] = [
     colorTo: 'to-violet-600',
     textColor: 'text-purple-600',
     playStoreUrl: '#',
-    appStoreUrl: '#',
+    appStoreUrl: 'https://apps.apple.com/app/id6758389765',
+    playStoreComingSoon: true,
     features: [
       { icon: 'BookOpen', title: { pt: 'Devocional Diário', en: 'Daily Devotional' }, description: { pt: 'Mensagens inspiradoras todos os dias.', en: 'Inspiring messages every day.' } },
       { icon: 'Heart', title: { pt: 'Orações Guiadas', en: 'Guided Prayers' }, description: { pt: 'Orações para diferentes momentos da vida.', en: 'Prayers for different moments in life.' } },
@@ -121,22 +171,23 @@ export const appsData: AppSalesData[] = [
   },
   {
     slug: 'ruralpro',
-    name: 'RuralPro',
+    name: 'Rural Pro',
     logo: ruralproLogo,
     tagline: {
       pt: 'Gestão agrícola inteligente',
-      en: 'Smart agricultural management',
+      en: 'Tools for modern farmers',
     },
     description: {
-      pt: 'Gerencie sua produção agrícola, controle rebanhos, acompanhe clima e otimize seus resultados com tecnologia feita para o campo angolano.',
-      en: 'Manage your agricultural production, control herds, track weather and optimize results with technology made for Angolan farms.',
+      pt: 'Gerencie sua produção agrícola, controle rebanhos, acompanhe clima e optimize seus resultados com tecnologia feita para o campo angolano.',
+      en: 'Manage your agricultural production, control herds, track weather and optimize results with technology made for modern farmers.',
     },
     screenshot: screenshotRuralPro,
     colorFrom: 'from-green-500',
     colorTo: 'to-emerald-600',
     textColor: 'text-green-600',
     playStoreUrl: '#',
-    appStoreUrl: '#',
+    appStoreUrl: 'https://apps.apple.com/app/id6758389758',
+    playStoreComingSoon: true,
     features: [
       { icon: 'Sprout', title: { pt: 'Gestão de Culturas', en: 'Crop Management' }, description: { pt: 'Registe plantações, ciclos e colheitas.', en: 'Register plantations, cycles and harvests.' } },
       { icon: 'CloudSun', title: { pt: 'Previsão do Tempo', en: 'Weather Forecast' }, description: { pt: 'Dados meteorológicos para sua região.', en: 'Weather data for your region.' } },
@@ -155,8 +206,78 @@ export const appsData: AppSalesData[] = [
     ],
   },
   {
+    slug: 'd3cide-4-me',
+    name: 'D3cide 4 Me',
+    logo: d3cide4meLogo,
+    tagline: {
+      pt: 'Tome decisões rápidas e divertidas',
+      en: 'Make quick and fun decisions',
+    },
+    description: {
+      pt: 'Não consegue decidir? Deixe o D3cide 4 Me ajudar! Roleta de decisões, lista de prós e contras, escolha aleatória e muito mais para acabar com a indecisão.',
+      en: "Can't decide? Let D3cide 4 Me help! Decision wheel, pros and cons list, random picker and more to end indecision.",
+    },
+    screenshot: screenshotD3cide4Me,
+    colorFrom: 'from-teal-500',
+    colorTo: 'to-rose-500',
+    textColor: 'text-teal-600',
+    playStoreUrl: '#',
+    appStoreUrl: 'https://apps.apple.com/app/id6759561595',
+    playStoreComingSoon: true,
+    features: [
+      { icon: 'Dices', title: { pt: 'Roleta de Decisão', en: 'Decision Wheel' }, description: { pt: 'Gire a roleta e deixe o destino escolher por si.', en: 'Spin the wheel and let fate decide for you.' } },
+      { icon: 'ListChecks', title: { pt: 'Prós e Contras', en: 'Pros & Cons' }, description: { pt: 'Organize seus argumentos visualmente.', en: 'Organize your arguments visually.' } },
+      { icon: 'Shuffle', title: { pt: 'Escolha Aleatória', en: 'Random Picker' }, description: { pt: 'Adicione opções e deixe o app escolher.', en: 'Add options and let the app choose.' } },
+      { icon: 'Zap', title: { pt: 'Decisão Rápida', en: 'Quick Decision' }, description: { pt: 'Sim ou Não com um toque — simples e eficaz.', en: 'Yes or No with one tap — simple and effective.' } },
+    ],
+    plans: [
+      { name: { pt: 'Gratuito', en: 'Free' }, price: '0 Kz', period: { pt: 'Para sempre', en: 'Forever' }, highlighted: true, features: [{ pt: 'Roleta de decisão', en: 'Decision wheel' }, { pt: 'Prós e contras', en: 'Pros & cons' }, { pt: 'Escolha aleatória', en: 'Random picker' }, { pt: 'Sem anúncios', en: 'Ad-free' }] },
+    ],
+    testimonials: [
+      { name: 'Tiago R.', role: { pt: 'Estudante', en: 'Student' }, text: { pt: 'Uso todos os dias para decidir onde almoçar. Simples e divertido!', en: 'I use it daily to decide where to eat. Simple and fun!' }, rating: 5 },
+      { name: 'Sofia L.', role: { pt: 'Designer', en: 'Designer' }, text: { pt: 'Perfeito para quando tenho muitas opções e não consigo escolher.', en: 'Perfect for when I have too many options and can\'t choose.' }, rating: 4 },
+      { name: 'Marco A.', role: { pt: 'Programador', en: 'Developer' }, text: { pt: 'A roleta é viciante! Agora todas as decisões do grupo passam pelo app.', en: 'The wheel is addictive! Now all group decisions go through the app.' }, rating: 5 },
+    ],
+  },
+  {
+    slug: 'brainlytics',
+    name: 'Brainlytics',
+    logo: brainlyticsLogo,
+    tagline: {
+      pt: 'Treine o seu cérebro todos os dias',
+      en: 'Train your brain every day',
+    },
+    description: {
+      pt: 'Jogos cognitivos, exercícios de memória, desafios de lógica e análises de desempenho cerebral para manter a sua mente afiada.',
+      en: 'Cognitive games, memory exercises, logic challenges and brain performance analytics to keep your mind sharp.',
+    },
+    screenshot: screenshotBrainlytics,
+    colorFrom: 'from-violet-700',
+    colorTo: 'to-purple-900',
+    textColor: 'text-violet-600',
+    playStoreUrl: '#',
+    appStoreUrl: 'https://apps.apple.com/app/id6759561600',
+    playStoreComingSoon: true,
+    features: [
+      { icon: 'Brain', title: { pt: 'Jogos Cognitivos', en: 'Cognitive Games' }, description: { pt: 'Desafios diários para estimular diferentes áreas do cérebro.', en: 'Daily challenges to stimulate different brain areas.' } },
+      { icon: 'BarChart3', title: { pt: 'Análise de Desempenho', en: 'Performance Analytics' }, description: { pt: 'Gráficos detalhados do seu progresso mental.', en: 'Detailed charts of your mental progress.' } },
+      { icon: 'Lightbulb', title: { pt: 'Exercícios de Memória', en: 'Memory Exercises' }, description: { pt: 'Treine a memória de curto e longo prazo.', en: 'Train short and long-term memory.' } },
+      { icon: 'Trophy', title: { pt: 'Rankings Globais', en: 'Global Rankings' }, description: { pt: 'Compita com jogadores de todo o mundo.', en: 'Compete with players from around the world.' } },
+    ],
+    plans: [
+      { name: { pt: 'Gratuito', en: 'Free' }, price: '0 Kz', period: { pt: '/mês', en: '/month' }, features: [{ pt: '3 jogos por dia', en: '3 games per day' }, { pt: 'Estatísticas básicas', en: 'Basic stats' }, { pt: 'Ranking semanal', en: 'Weekly ranking' }] },
+      { name: { pt: 'Pro', en: 'Pro' }, price: '1.500 Kz', period: { pt: '/mês', en: '/month' }, highlighted: true, features: [{ pt: 'Jogos ilimitados', en: 'Unlimited games' }, { pt: 'Análise avançada', en: 'Advanced analytics' }, { pt: 'Treino personalizado', en: 'Personalized training' }, { pt: 'Sem anúncios', en: 'Ad-free' }] },
+      { name: { pt: 'Anual', en: 'Annual' }, price: '12.000 Kz', period: { pt: '/ano', en: '/year' }, features: [{ pt: 'Tudo do Pro', en: 'Everything in Pro' }, { pt: 'Economia de 33%', en: '33% savings' }, { pt: 'Desafios exclusivos', en: 'Exclusive challenges' }] },
+    ],
+    testimonials: [
+      { name: 'Dr. Paulo S.', role: { pt: 'Neurocientista', en: 'Neuroscientist' }, text: { pt: 'Jogos baseados em ciência cognitiva real. Recomendo aos meus pacientes.', en: 'Games based on real cognitive science. I recommend it to my patients.' }, rating: 5 },
+      { name: 'Luísa F.', role: { pt: 'Professora', en: 'Teacher' }, text: { pt: 'Os meus alunos adoram! Melhorou a concentração de toda a turma.', en: 'My students love it! It improved the whole class concentration.' }, rating: 5 },
+      { name: 'Ricardo M.', role: { pt: 'Gamer', en: 'Gamer' }, text: { pt: 'Viciante! Os rankings globais motivam-me a jogar todos os dias.', en: 'Addictive! The global rankings motivate me to play every day.' }, rating: 4 },
+    ],
+  },
+  {
     slug: 'metafit-pro',
-    name: 'Metafit Pro',
+    name: 'MetaFit Pro',
     logo: metafitProLogo,
     tagline: {
       pt: 'Treinos profissionais no seu bolso',
@@ -172,6 +293,7 @@ export const appsData: AppSalesData[] = [
     textColor: 'text-blue-600',
     playStoreUrl: '#',
     appStoreUrl: '#',
+    playStoreComingSoon: true,
     features: [
       { icon: 'Dumbbell', title: { pt: 'Treinos Guiados', en: 'Guided Workouts' }, description: { pt: 'Vídeos e instruções passo a passo.', en: 'Videos and step-by-step instructions.' } },
       { icon: 'TrendingUp', title: { pt: 'Progresso Visual', en: 'Visual Progress' }, description: { pt: 'Gráficos e fotos de evolução.', en: 'Charts and progress photos.' } },
@@ -185,7 +307,7 @@ export const appsData: AppSalesData[] = [
     ],
     testimonials: [
       { name: 'Pedro L.', role: { pt: 'Personal Trainer', en: 'Personal Trainer' }, text: { pt: 'Uso para gerir os treinos dos meus clientes. Fantástico!', en: 'I use it to manage my clients\' workouts. Fantastic!' }, rating: 5 },
-      { name: 'Beatriz C.', role: { pt: 'Atleta Amadora', en: 'Amateur Athlete' }, text: { pt: 'Em 6 meses mudei completamente meu corpo com o Metafit Pro.', en: 'In 6 months I completely changed my body with Metafit Pro.' }, rating: 5 },
+      { name: 'Beatriz C.', role: { pt: 'Atleta Amadora', en: 'Amateur Athlete' }, text: { pt: 'Em 6 meses mudei completamente meu corpo com o MetaFit Pro.', en: 'In 6 months I completely changed my body with MetaFit Pro.' }, rating: 5 },
       { name: 'David R.', role: { pt: 'Empresário', en: 'Entrepreneur' }, text: { pt: 'Mesmo sem tempo, consigo treinar em casa com os planos do app.', en: 'Even without time, I can train at home with the app plans.' }, rating: 4 },
     ],
   },
@@ -207,6 +329,7 @@ export const appsData: AppSalesData[] = [
     textColor: 'text-amber-600',
     playStoreUrl: '#',
     appStoreUrl: '#',
+    playStoreComingSoon: true,
     features: [
       { icon: 'Search', title: { pt: 'Busca Inteligente', en: 'Smart Search' }, description: { pt: 'Encontre vagas por área, localização e salário.', en: 'Find jobs by area, location and salary.' } },
       { icon: 'FileText', title: { pt: 'Currículo Digital', en: 'Digital Resume' }, description: { pt: 'Crie seu currículo profissional no app.', en: 'Create your professional resume in the app.' } },
