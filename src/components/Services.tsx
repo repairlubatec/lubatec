@@ -89,6 +89,9 @@ const Services = () => {
                   <p className="mt-1 font-heading text-3xl font-semibold tracking-[-0.045em] text-[#101828]">
                     ${formatPrice(service.price)}
                   </p>
+                  <p className="mt-1 text-xs text-[#475467]">
+                    {t('services.deposit', { percent: service.depositPercent })}
+                  </p>
                   <button
                     type="button"
                     onClick={() => handleRequest(service.id)}
