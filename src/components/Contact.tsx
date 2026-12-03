@@ -1,130 +1,144 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { ArrowUpRight, Clock3, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { MapPin, Mail, Phone, MessageCircle, Send, Clock, Languages } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { SERVICE_REQUEST_EVENT, servicesCatalog, ServiceId } from '@/data/servicesCatalog';
 
 const Contact = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { toast } = useToast();
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    service: 'websites',
-    budget: '2',
-    message: '',
-  });
+  const [formData, setFormData] = useState({ name: '', email: '', service: 'websites', budget: '2', message: '' });
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    toast({
-      title: t('contact.form.success'),
-      description: t('contact.langs'),
-    });
+  useEffect(() => {
+    const handleServiceRequest = (event: Event) => {
+      const requestedId = (event as CustomEvent<ServiceId>).detail;
+      const service = servicesCatalog.find((item) => item.id === requestedId);
+      if (service) {
+        setFormData((current) => ({ ...current, service: service.id, budget: service.budget }));
+      }
+    };
+
+    window.addEventListener(SERVICE_REQUEST_EVENT, handleServiceRequest);
+    return () => window.removeEventListener(SERVICE_REQUEST_EVENT, handleServiceRequest);
+  }, []);
+
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+    const selectedService = servicesCatalog.find((item) => item.id === formData.service);
+    const service = selectedService ? t(selectedService.titleKey) : t('contact.form.service.other');
+    const budget = t(`contact.form.budget.${formData.budget}`);
+    const message = language === 'pt'
+      ? [`Olá, LubaTech! Gostaria de falar sobre um projeto.`, '', `Nome: ${formData.name}`, `Email: ${formData.email}`, `Serviço: ${service}`, `Orçamento: ${budget}`, '', formData.message].join('\n')
+      : [`Hello, LubaTech! I would like to discuss a project.`, '', `Name: ${formData.name}`, `Email: ${formData.email}`, `Service: ${service}`, `Budget: ${budget}`, '', formData.message].join('\n');
+
+    window.open(`https://wa.me/244921346544?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    toast({ title: t('contact.form.success'), description: t('contact.form.successDescription') });
     setFormData({ name: '', email: '', service: 'websites', budget: '2', message: '' });
   };
 
-  const handleWhatsApp = () => {
-    window.open('https://wa.me/244921346544', '_blank');
-  };
-
   const contactInfo = [
-    {
-      icon: MapPin,
-      label: t('contact.info.location'),
-      value: 'Lubango – Retunda dos Laureanos, Angola',
-    },
-    {
-      icon: Mail,
-      label: t('contact.info.email'),
-      value: 'repairlubatec@gmail.com',
-      href: 'mailto:repairlubatec@gmail.com',
-    },
-    {
-      icon: Phone,
-      label: t('contact.info.phone'),
-      value: '+244 921 346 544',
-      href: 'tel:+244921346544',
-    },
+    { icon: Mail, labelKey: 'contact.info.email', value: 'repairlubatec@gmail.com', href: 'mailto:repairlubatec@gmail.com' },
+    { icon: Phone, labelKey: 'contact.info.phone', value: '+244 921 346 544', href: 'tel:+244921346544' },
+    { icon: MapPin, labelKey: 'contact.info.location', value: 'Lubango, Angola' },
   ];
 
-  const selectClass =
-    'w-full h-12 rounded-md border border-input bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors';
-
   return (
-    <section id="contact" className="py-20 lg:py-32 gradient-dark relative overflow-hidden">
-      <div className="absolute inset-0 bg-grid opacity-40 pointer-events-none" />
-      <div className="container mx-auto px-4 relative">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-primary font-semibold text-sm uppercase tracking-widest">
-            {t('nav.contact')}
-          </span>
-          <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-3 mb-6">
-            {t('contact.subtitle')}
-          </h2>
-        </div>
+    <section id="contact" className="bg-[#101828] py-24 text-white lg:py-32">
+      <div className="site-container">
+        <div className="grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+          <div className="flex flex-col">
+            <p className="section-kicker text-[#84adff]">
+              <span className="text-white/60">06</span>
+              {t('contact.title')}
+            </p>
+            <h2 className="section-title mt-5 max-w-xl text-white">{t('contact.subtitle')}</h2>
+            <p className="mt-7 max-w-lg text-base leading-7 text-white/60">{t('contact.description')}</p>
 
-        <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-          {/* Contact Form */}
-          <div className="bg-card p-8 md:p-10 rounded-3xl border border-border/70 shadow-card">
+            <div className="mt-10 border-t border-white/15">
+              {contactInfo.map((item) => (
+                <div key={item.labelKey} className="flex items-start gap-4 border-b border-white/10 py-5">
+                  <item.icon size={18} className="mt-0.5 shrink-0 text-[#84adff]" strokeWidth={1.8} />
+                  <div className="min-w-0">
+                    <p className="text-[0.65rem] font-medium uppercase tracking-[0.12em] text-white/60">{t(item.labelKey)}</p>
+                    {item.href ? (
+                      <a href={item.href} className="mt-1.5 block break-words text-sm text-white/80 transition-colors hover:text-white">{item.value}</a>
+                    ) : (
+                      <p className="mt-1.5 text-sm text-white/80">{item.value}</p>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <p className="mt-6 flex items-center gap-2 text-xs text-white/60">
+              <Clock3 size={15} />
+              {t('contact.hours')}
+            </p>
+          </div>
+
+          <div className="rounded-2xl bg-white p-6 text-[#101828] shadow-[0_24px_70px_rgba(0,0,0,0.16)] sm:p-8 lg:p-10">
+            <div className="mb-8 flex items-start justify-between gap-4">
+              <div>
+                <p className="font-heading text-2xl font-semibold tracking-[-0.035em]">{t('contact.form.title')}</p>
+                <p className="mt-2 text-sm text-[#667085]">{t('contact.form.subtitle')}</p>
+              </div>
+              <span className="hidden h-11 w-11 items-center justify-center rounded-full bg-[#eff4ff] text-[#2563eb] sm:flex">
+                <Send size={19} />
+              </span>
+            </div>
+
             <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="grid sm:grid-cols-2 gap-5">
+              <div className="grid gap-5 sm:grid-cols-2">
                 <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">
-                    {t('contact.form.name')}
-                  </label>
-                  <Input
+                  <label htmlFor="contact-name" className="form-label">{t('contact.form.name')}</label>
+                  <input
+                    id="contact-name"
                     type="text"
+                    autoComplete="name"
                     value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    onChange={(event) => setFormData({ ...formData, name: event.target.value })}
                     required
-                    className="h-12 bg-background"
+                    className="form-control h-12"
+                    placeholder={language === 'pt' ? 'O seu nome' : 'Your name'}
                   />
                 </div>
-
                 <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">
-                    {t('contact.form.email')}
-                  </label>
-                  <Input
+                  <label htmlFor="contact-email" className="form-label">{t('contact.form.email')}</label>
+                  <input
+                    id="contact-email"
                     type="email"
+                    autoComplete="email"
                     value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    onChange={(event) => setFormData({ ...formData, email: event.target.value })}
                     required
-                    className="h-12 bg-background"
+                    className="form-control h-12"
+                    placeholder={language === 'pt' ? 'nome@empresa.com' : 'name@company.com'}
                   />
                 </div>
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-5">
+              <div className="grid gap-5 sm:grid-cols-2">
                 <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">
-                    {t('contact.form.service')}
-                  </label>
+                  <label htmlFor="contact-service" className="form-label">{t('contact.form.service')}</label>
                   <select
+                    id="contact-service"
                     value={formData.service}
-                    onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                    className={selectClass}
+                    onChange={(event) => setFormData({ ...formData, service: event.target.value })}
+                    className="form-control h-12"
                   >
-                    <option value="websites">{t('contact.form.service.websites')}</option>
-                    <option value="automation">{t('contact.form.service.automation')}</option>
-                    <option value="apps">{t('contact.form.service.apps')}</option>
-                    <option value="payments">{t('contact.form.service.payments')}</option>
+                    {servicesCatalog.map((service) => (
+                      <option key={service.id} value={service.id}>{t(service.titleKey)}</option>
+                    ))}
                     <option value="other">{t('contact.form.service.other')}</option>
                   </select>
                 </div>
-
                 <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">
-                    {t('contact.form.budget')}
-                  </label>
+                  <label htmlFor="contact-budget" className="form-label">{t('contact.form.budget')}</label>
                   <select
+                    id="contact-budget"
                     value={formData.budget}
-                    onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                    className={selectClass}
+                    onChange={(event) => setFormData({ ...formData, budget: event.target.value })}
+                    className="form-control h-12"
                   >
                     <option value="1">{t('contact.form.budget.1')}</option>
                     <option value="2">{t('contact.form.budget.2')}</option>
@@ -135,82 +149,30 @@ const Contact = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-foreground mb-2">
-                  {t('contact.form.message')}
-                </label>
-                <Textarea
+                <label htmlFor="contact-message" className="form-label">{t('contact.form.message')}</label>
+                <textarea
+                  id="contact-message"
                   value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  onChange={(event) => setFormData({ ...formData, message: event.target.value })}
                   required
                   rows={5}
-                  className="resize-none bg-background"
+                  className="form-control resize-none py-3"
+                  placeholder={t('contact.form.placeholder')}
                 />
               </div>
 
-              <Button type="submit" size="lg" className="w-full gradient-primary shadow-soft hover:shadow-glow transition-all duration-300 h-12">
-                <Send size={18} className="mr-2" />
+              <button
+                type="submit"
+                className="group flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#2563eb] text-sm font-semibold text-white transition-colors hover:bg-[#155eef] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563eb] focus-visible:ring-offset-2"
+              >
                 {t('contact.form.submit')}
-              </Button>
-
-              <p className="flex items-center justify-center gap-2 text-xs text-muted-foreground">
-                <Languages size={14} className="text-primary" />
-                {t('contact.langs')}
+                <ArrowUpRight size={18} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </button>
+              <p className="flex items-start justify-center gap-2 text-center text-[0.68rem] leading-5 text-[#667085]">
+                <MessageCircle size={14} className="mt-0.5 shrink-0" />
+                {t('contact.form.note')}
               </p>
             </form>
-          </div>
-
-          {/* Contact Info */}
-          <div className="flex flex-col justify-center">
-            <div className="space-y-5">
-              {contactInfo.map((item) => (
-                <div
-                  key={item.label}
-                  className="flex items-start gap-4 p-6 rounded-2xl bg-card border border-border/70 hover:border-primary/40 transition-colors duration-300"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-accent flex items-center justify-center shrink-0">
-                    <item.icon className="text-accent-foreground" size={22} />
-                  </div>
-                  <div>
-                    <p className="text-sm font-medium text-muted-foreground mb-1">
-                      {item.label}
-                    </p>
-                    {item.href ? (
-                      <a
-                        href={item.href}
-                        className="text-foreground font-medium hover:text-primary transition-colors"
-                      >
-                        {item.value}
-                      </a>
-                    ) : (
-                      <p className="text-foreground font-medium">{item.value}</p>
-                    )}
-                  </div>
-                </div>
-              ))}
-
-              {/* Hours */}
-              <div className="flex items-start gap-4 p-6 rounded-2xl bg-card border border-border/70">
-                <div className="w-12 h-12 rounded-xl bg-accent flex items-center justify-center shrink-0">
-                  <Clock className="text-accent-foreground" size={22} />
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-muted-foreground mb-1">
-                    {t('contact.hours')}
-                  </p>
-                  <p className="text-foreground font-medium text-sm">GMT+1 · Angola</p>
-                </div>
-              </div>
-            </div>
-
-            {/* WhatsApp Button */}
-            <Button
-              onClick={handleWhatsApp}
-              size="lg"
-              className="mt-6 bg-green-500 hover:bg-green-600 text-white shadow-lg hover:shadow-xl transition-all duration-300 h-12"
-            >
-              <MessageCircle size={20} className="mr-2" />
-              {t('contact.whatsapp')}
-            </Button>
           </div>
         </div>
       </div>

@@ -1,95 +1,78 @@
-import { useLanguage } from '@/contexts/LanguageContext';
+import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { appsData } from '@/data/appSalesData';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 const Companies = () => {
   const { t, language } = useLanguage();
 
   return (
-    <section id="apps" className="py-20 lg:py-32 relative">
-      <div className="container mx-auto px-4">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-primary font-semibold text-sm uppercase tracking-widest">
-            {t('nav.apps')}
-          </span>
-          <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-3 mb-6">
-            {t('apps.subtitle')}
-          </h2>
+    <section id="apps" className="bg-[#101828] py-24 text-white lg:py-32">
+      <div className="site-container">
+        <div className="grid gap-8 lg:grid-cols-[1fr_0.65fr] lg:items-end">
+          <div>
+            <p className="section-kicker text-[#84adff]">
+              <span className="text-white/60">02</span>
+              {t('apps.title')}
+            </p>
+            <h2 className="section-title mt-5 max-w-2xl text-white">{t('apps.subtitle')}</h2>
+          </div>
+          <p className="max-w-lg text-base leading-7 text-white/60 lg:justify-self-end">
+            {t('apps.description')}
+          </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-          {appsData.map((app) => (
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+          {appsData.map((app, index) => (
             <Link
               key={app.slug}
               to={`/apps/${app.slug}`}
-              className={`group relative p-6 rounded-2xl bg-gradient-to-br ${app.colorFrom}/10 ${app.colorTo}/10 border border-border/60 hover:border-primary/40 hover:shadow-card transition-all duration-300 block hover-lift`}
+              className="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] transition-all duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#84adff]"
             >
-              <div className="flex justify-center mb-4">
-                <div className="w-24 h-24 flex items-center justify-center bg-card rounded-xl shadow-sm p-3 group-hover:scale-105 transition-transform duration-300">
-                  <img src={app.logo} alt={app.name} className="max-w-full max-h-full object-contain" />
-                </div>
+              <div className="relative flex h-64 items-center justify-center overflow-hidden bg-[#f2f4f7] px-8">
+                <span className="absolute left-5 top-4 font-mono text-[0.6rem] font-medium tracking-wider text-[#667085]">
+                  {String(index + 1).padStart(2, '0')} / {String(appsData.length).padStart(2, '0')}
+                </span>
+                <img
+                  src={app.screenshot}
+                  alt={`${app.name} — ${app.tagline[language]}`}
+                  loading="lazy"
+                  className="h-52 w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]"
+                />
               </div>
 
-              <div className="text-center">
-                <h3 className="font-heading text-lg font-bold text-foreground mb-2">
-                  {app.name}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed mb-4 line-clamp-2">
-                  {app.tagline[language]}
-                </p>
-
-                {app.paidPrice && (
-                  <div className="mb-3">
-                    <span className="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">
-                      {app.paidPrice}
-                    </span>
+              <div className="p-6">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex h-10 min-w-10 items-center justify-start">
+                    <img src={app.logo} alt="" className="max-h-9 max-w-28 object-contain object-left" loading="lazy" />
                   </div>
-                )}
-
-                <div className="space-y-2">
-                  <div className="flex items-center justify-center gap-2 flex-wrap">
-                    {app.appStoreUrl && app.appStoreUrl !== '#' && (
-                      <span className="flex items-center gap-1.5 bg-foreground text-background px-3 py-1.5 rounded-lg text-xs font-semibold">
-                        <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor">
-                          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-                        </svg>
-                        App Store
-                      </span>
-                    )}
-                    {app.playStoreComingSoon ? (
-                      <span className="flex items-center gap-1.5 bg-muted text-muted-foreground px-3 py-1.5 rounded-lg text-xs font-semibold">
-                        <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor">
-                          <path d="M3.609 1.814L13.792 12 3.61 22.186a1.004 1.004 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
-                        </svg>
-                        {language === 'pt' ? 'Em breve' : 'Coming soon'}
-                      </span>
-                    ) : app.playStoreUrl && app.playStoreUrl !== '#' ? (
-                      <span className="flex items-center gap-1.5 bg-foreground text-background px-3 py-1.5 rounded-lg text-xs font-semibold">
-                        <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor">
-                          <path d="M3.609 1.814L13.792 12 3.61 22.186a1.004 1.004 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
-                        </svg>
-                        Play Store
-                      </span>
-                    ) : null}
-                  </div>
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 text-white/60 transition-all group-hover:border-[#84adff] group-hover:bg-[#2563eb] group-hover:text-white">
+                    <ArrowUpRight size={17} />
+                  </span>
+                </div>
+                <h3 className="mt-5 font-heading text-xl font-semibold tracking-[-0.03em] text-white">{app.name}</h3>
+                <p className="mt-2 min-h-10 text-sm leading-6 text-white/60">{app.tagline[language]}</p>
+                <div className="mt-5 flex items-center gap-2 border-t border-white/10 pt-4 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-white/60">
+                  <span>{app.appStoreUrl === '#' ? t('apps.comingSoon') : 'iOS'}</span>
+                  <span className="h-1 w-1 rounded-full bg-white/25" />
+                  <span>{language === 'pt' ? 'Produto digital' : 'Digital product'}</span>
+                  {app.paidPrice && <span className="ml-auto normal-case tracking-normal text-white/65">{app.paidPrice}</span>}
                 </div>
               </div>
             </Link>
           ))}
         </div>
 
-        {/* Developer page link */}
-        <div className="text-center mt-12">
+        <div className="mt-12 flex flex-col items-start justify-between gap-5 border-t border-white/10 pt-8 sm:flex-row sm:items-center">
+          <p className="max-w-lg text-sm leading-6 text-white/60">{t('apps.storeNote')}</p>
           <a
             href="https://apps.apple.com/developer/fausto-raimundo-tutuvala-da-silva/id1860852923"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+            className="group inline-flex items-center gap-3 rounded-lg border border-white/20 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white hover:text-[#101828]"
           >
-            <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor">
-              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-            </svg>
-            {language === 'pt' ? 'Ver todos os apps na Apple App Store' : 'View all apps on Apple App Store'}
+            {t('apps.store')}
+            <ArrowUpRight size={17} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
         </div>
       </div>

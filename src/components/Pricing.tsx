@@ -1,8 +1,7 @@
+import { ArrowRight, ArrowUpRight, Check, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Button } from '@/components/ui/button';
-import { Check, Sparkles, ShieldCheck, ArrowRight } from 'lucide-react';
-import { checkoutPlan, isPaymentConfigured, PlanId } from '@/lib/payments';
 import { useToast } from '@/hooks/use-toast';
+import { checkoutPlan, isPaymentConfigured, PlanId } from '@/lib/payments';
 
 const Pricing = () => {
   const { t } = useLanguage();
@@ -10,12 +9,8 @@ const Pricing = () => {
 
   const handleCheckout = (plan: PlanId) => {
     checkoutPlan(plan, () => {
-      // Payments not configured yet → send to contact form
       document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-      toast({
-        title: t('pricing.custom'),
-        description: t('hero.cta.quote'),
-      });
+      toast({ title: t('pricing.custom'), description: t('hero.cta.quote') });
     });
   };
 
@@ -50,107 +45,92 @@ const Pricing = () => {
   ];
 
   return (
-    <section id="pricing" className="py-20 lg:py-32 relative">
-      {/* Background accent */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
-
-      <div className="container mx-auto px-4 relative">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-6">
-          <span className="text-primary font-semibold text-sm uppercase tracking-widest">
-            {t('nav.pricing')}
-          </span>
-          <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-3 mb-5">
-            {t('pricing.title')}
-          </h2>
-          <p className="text-muted-foreground text-lg">{t('pricing.subtitle')}</p>
+    <section id="pricing" className="bg-white py-24 text-[#101828] lg:py-32">
+      <div className="site-container">
+        <div className="grid gap-8 lg:grid-cols-[1fr_0.65fr] lg:items-end">
+          <div>
+            <p className="section-kicker text-[#2563eb]">
+              <span className="text-[#667085]">04</span>
+              {t('nav.pricing')}
+            </p>
+            <h2 className="section-title mt-5 max-w-2xl">{t('pricing.title')}</h2>
+          </div>
+          <p className="max-w-lg text-base leading-7 text-[#667085] lg:justify-self-end">{t('pricing.subtitle')}</p>
         </div>
 
-        {/* Plans */}
-        <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto mt-14 items-start">
+        <div className="mt-14 grid items-stretch gap-5 lg:mt-16 lg:grid-cols-3">
           {plans.map((plan) => (
-            <div
+            <article
               key={plan.id}
-              className={`relative rounded-3xl p-8 flex flex-col transition-all duration-300 hover-lift ${
+              className={`relative flex flex-col rounded-2xl border p-7 sm:p-8 ${
                 plan.popular
-                  ? 'bg-card border-2 border-primary/60 shadow-glow md:-mt-4 md:mb-4'
-                  : 'bg-card border border-border/70 hover:border-primary/30'
+                  ? 'border-[#101828] bg-[#101828] text-white shadow-[0_24px_60px_rgba(16,24,40,0.14)]'
+                  : 'border-[#dfe3e8] bg-white'
               }`}
             >
-              {/* Popular badge */}
               {plan.popular && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 gradient-primary text-primary-foreground text-xs font-bold px-4 py-2 rounded-full shadow-soft whitespace-nowrap">
-                  <Sparkles size={13} />
+                <span className="absolute right-6 top-6 rounded-full bg-[#2563eb] px-3 py-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-white">
                   {t('pricing.popular')}
-                </div>
+                </span>
               )}
 
-              {/* Plan header */}
-              <div className="text-center mb-7">
-                <h3 className="font-heading text-xl font-bold text-foreground mb-2">
-                  {t(plan.nameKey)}
-                </h3>
-                <div className="mb-3">
-                  <span className="text-4xl md:text-5xl font-extrabold text-gradient font-heading">
-                    {t(plan.priceKey)}
-                  </span>
-                </div>
-                <p className="text-xs text-muted-foreground uppercase tracking-wider mb-4">
-                  {t(plan.periodKey)}
-                </p>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {t(plan.descKey)}
-                </p>
+              <p className={`text-xs font-semibold uppercase tracking-[0.14em] ${plan.popular ? 'text-[#84adff]' : 'text-[#2563eb]'}`}>
+                {t(plan.nameKey)}
+              </p>
+              <div className="mt-8 flex items-end gap-2">
+                <span className="font-heading text-[2.8rem] font-semibold leading-none tracking-[-0.055em]">{t(plan.priceKey)}</span>
               </div>
+              <p className={`mt-3 text-xs ${plan.popular ? 'text-white/60' : 'text-[#667085]'}`}>{t(plan.periodKey)}</p>
+              <p className={`mt-6 min-h-[72px] text-sm leading-6 ${plan.popular ? 'text-white/60' : 'text-[#667085]'}`}>
+                {t(plan.descKey)}
+              </p>
 
-              {/* Features */}
-              <ul className="space-y-3 mb-8 flex-1">
+              <div className={`my-7 h-px ${plan.popular ? 'bg-white/10' : 'bg-[#eaecf0]'}`} />
+
+              <ul className="mb-8 flex-1 space-y-3.5">
                 {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-3 text-sm">
-                    <span className="mt-0.5 w-5 h-5 rounded-full bg-accent flex items-center justify-center shrink-0">
-                      <Check size={13} className="text-accent-foreground" />
-                    </span>
-                    <span className="text-muted-foreground">{t(feature)}</span>
+                  <li key={feature} className={`flex items-start gap-3 text-sm leading-5 ${plan.popular ? 'text-white/70' : 'text-[#475467]'}`}>
+                    <Check size={16} className={`mt-0.5 shrink-0 ${plan.popular ? 'text-[#84adff]' : 'text-[#2563eb]'}`} strokeWidth={2.2} />
+                    <span>{t(feature)}</span>
                   </li>
                 ))}
               </ul>
 
-              {/* CTA */}
-              <Button
+              <button
+                type="button"
                 onClick={() => handleCheckout(plan.id)}
-                size="lg"
-                className={`w-full h-12 group ${
+                className={`group flex h-12 w-full items-center justify-center gap-2 rounded-lg text-sm font-semibold transition-all ${
                   plan.popular
-                    ? 'gradient-primary shadow-soft hover:shadow-glow'
-                    : 'bg-secondary hover:bg-accent text-foreground hover:text-accent-foreground border border-border/70'
-                } transition-all duration-300`}
+                    ? 'bg-white text-[#101828] hover:bg-[#dbe7ff]'
+                    : 'border border-[#101828] bg-transparent text-[#101828] hover:bg-[#101828] hover:text-white'
+                }`}
               >
                 {t('pricing.cta')}
-                <ArrowRight size={17} className="ml-2 group-hover:translate-x-1 transition-transform" />
-              </Button>
-            </div>
+                <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
+              </button>
+            </article>
           ))}
         </div>
 
-        {/* Custom plan + security note */}
-        <div className="text-center mt-12 space-y-4">
-          <p className="text-muted-foreground">{t('pricing.custom')}</p>
-          <a href="#contact">
-            <Button variant="outline" size="lg" className="border-border/70 hover:border-primary/50 bg-card/50 backdrop-blur group">
-              {t('pricing.custom.cta')}
-              <ArrowRight size={17} className="ml-2 group-hover:translate-x-1 transition-transform" />
-            </Button>
-          </a>
-          <p className="flex items-center justify-center gap-2 text-sm text-muted-foreground pt-2">
-            <ShieldCheck size={16} className="text-primary" />
-            {t('pricing.secure')}
-          </p>
-          {!isPaymentConfigured() && (
-            <p className="text-xs text-amber-400/80">
-              ⚙️ Pagamento online a ser configurado (Paddle) — use o formulário de contato.
+        <div className="mt-8 flex flex-col items-start justify-between gap-5 rounded-2xl bg-[#f2f4f7] px-6 py-6 sm:flex-row sm:items-center sm:px-8">
+          <div>
+            <p className="font-heading text-lg font-semibold tracking-[-0.025em]">{t('pricing.custom')}</p>
+            <p className="mt-2 flex items-center gap-2 text-xs text-[#667085]">
+              <ShieldCheck size={15} className="text-[#2563eb]" />
+              {t('pricing.secure')}
             </p>
-          )}
+          </div>
+          <a href="#contact" className="group inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[#2563eb]">
+            {t('pricing.custom.cta')}
+            <ArrowUpRight size={17} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
         </div>
+
+        {!isPaymentConfigured() && (
+          <p className="mt-5 text-center text-xs text-[#667085]">
+            {t('pricing.configuration')}
+          </p>
+        )}
       </div>
     </section>
   );

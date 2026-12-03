@@ -1,89 +1,53 @@
+import { ServiceId } from '@/data/servicesCatalog';
+
 /**
- * International payments (USD) — Paddle / Lemon Squeezy
+ * Payoneer hosted payment links (USD).
  *
- * How to activate:
- * 1. Create an account at https://paddle.com or https://lemonsqueezy.com
- *    (both accept sellers outside the USA and pay out via Payoneer/Wise/bank)
- * 2. Create your products/plans and copy the IDs below (or set them as
- *    VITE_PADDLE_VENDOR_ID / VITE_PADDLE_PRICE_* env vars in Vercel).
- * 3. Set PADDLE_VENDOR_ID and the price IDs — checkout opens automatically.
- *
- * While unconfigured, buttons gracefully fall back to the contact form.
+ * Create a reusable payment link for each plan/service in Payoneer and add its
+ * public URL to the corresponding VITE_PAYONEER_URL_* environment variable.
+ * Unconfigured items automatically fall back to the project contact form.
  */
 
 const env = import.meta.env as Record<string, string | undefined>;
 
-export const PADDLE_VENDOR_ID = env.VITE_PADDLE_VENDOR_ID || '';
-
 export type PlanId = 'essential' | 'growth' | 'premium';
 
-const PADDLE_PRICE_IDS: Record<PlanId, string> = {
-  essential: env.VITE_PADDLE_PRICE_ESSENTIAL || '',
-  growth: env.VITE_PADDLE_PRICE_GROWTH || '',
-  premium: env.VITE_PADDLE_PRICE_PREMIUM || '',
+const PAYONEER_PLAN_LINKS: Record<PlanId, string> = {
+  essential: env.VITE_PAYONEER_URL_ESSENTIAL || '',
+  growth: env.VITE_PAYONEER_URL_GROWTH || '',
+  premium: env.VITE_PAYONEER_URL_PREMIUM || '',
+};
+
+const PAYONEER_SERVICE_LINKS: Record<ServiceId, string> = {
+  landing: env.VITE_PAYONEER_URL_LANDING || '',
+  websites: env.VITE_PAYONEER_URL_WEBSITES || '',
+  ecommerce: env.VITE_PAYONEER_URL_ECOMMERCE || '',
+  systems: env.VITE_PAYONEER_URL_SYSTEMS || '',
+  automation: env.VITE_PAYONEER_URL_AUTOMATION || '',
+  apps: env.VITE_PAYONEER_URL_APPS || '',
+  desktop: env.VITE_PAYONEER_URL_DESKTOP || '',
+  booking: env.VITE_PAYONEER_URL_BOOKING || '',
+  graphics: env.VITE_PAYONEER_URL_GRAPHICS || '',
 };
 
 export const isPaymentConfigured = (): boolean =>
-  Boolean(PADDLE_VENDOR_ID && Object.values(PADDLE_PRICE_IDS).some(Boolean));
+  Object.values(PAYONEER_PLAN_LINKS).some(Boolean);
 
-declare global {
-  interface Window {
-    Paddle?: {
-      Setup: (config: { vendor: number }) => void;
-      Checkout: {
-        open: (config: {
-          items: Array<{ priceId: string; quantity: number }>;
-          customData?: Record<string, string>;
-        }) => void;
-      };
-    };
-  }
-}
-
-let paddlePromise: Promise<void> | null = null;
-
-function loadPaddle(): Promise<void> {
-  if (window.Paddle) return Promise.resolve();
-  if (paddlePromise) return paddlePromise;
-
-  paddlePromise = new Promise((resolve, reject) => {
-    const script = document.createElement('script');
-    script.src = 'https://cdn.paddle.com/paddle/v2/paddle.js';
-    script.async = true;
-    script.onload = () => {
-      window.Paddle?.Setup({ vendor: Number(PADDLE_VENDOR_ID) });
-      resolve();
-    };
-    script.onerror = () => reject(new Error('Failed to load Paddle'));
-    document.head.appendChild(script);
-  });
-
-  return paddlePromise;
-}
-
-/**
- * Opens the secure Paddle checkout for a plan in USD.
- * Falls back to `onNotConfigured` when payments are not set up yet.
- */
-export async function checkoutPlan(
-  plan: PlanId,
-  onNotConfigured?: () => void
-): Promise<void> {
-  const priceId = PADDLE_PRICE_IDS[plan];
-
-  if (!PADDLE_VENDOR_ID || !priceId) {
+function openPaymentLink(url: string, onNotConfigured?: () => void): void {
+  if (!url) {
     onNotConfigured?.();
     return;
   }
 
-  try {
-    await loadPaddle();
-    window.Paddle?.Checkout.open({
-      items: [{ priceId, quantity: 1 }],
-      customData: { plan },
-    });
-  } catch (error) {
-    console.error('Paddle checkout error:', error);
-    onNotConfigured?.();
-  }
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
+
+/** Opens the Payoneer hosted checkout for a plan in USD. */
+export function checkoutPlan(plan: PlanId, onNotConfigured?: () => void): void {
+  openPaymentLink(PAYONEER_PLAN_LINKS[plan], onNotConfigured);
+}
+
+/** Opens the Payoneer hosted checkout for a digital service in USD. */
+export function checkoutService(service: ServiceId, onNotConfigured?: () => void): void {
+  openPaymentLink(PAYONEER_SERVICE_LINKS[service], onNotConfigured);
 }
