@@ -6,14 +6,14 @@ const Companies = () => {
   const { t, language } = useLanguage();
 
   return (
-    <section id="companies" className="py-20 lg:py-32 bg-card">
+    <section id="apps" className="py-20 lg:py-32 relative">
       <div className="container mx-auto px-4">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-primary font-semibold text-sm uppercase tracking-wider">
-            {t('companies.title')}
+          <span className="text-primary font-semibold text-sm uppercase tracking-widest">
+            {t('nav.apps')}
           </span>
           <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-3 mb-6">
-            {t('companies.subtitle')}
+            {t('apps.subtitle')}
           </h2>
         </div>
 
@@ -22,7 +22,7 @@ const Companies = () => {
             <Link
               key={app.slug}
               to={`/apps/${app.slug}`}
-              className={`group relative p-6 rounded-2xl bg-gradient-to-br ${app.colorFrom}/10 ${app.colorTo}/10 border border-border/50 hover:shadow-card transition-all duration-300 block`}
+              className={`group relative p-6 rounded-2xl bg-gradient-to-br ${app.colorFrom}/10 ${app.colorTo}/10 border border-border/60 hover:border-primary/40 hover:shadow-card transition-all duration-300 block hover-lift`}
             >
               <div className="flex justify-center mb-4">
                 <div className="w-24 h-24 flex items-center justify-center bg-card rounded-xl shadow-sm p-3 group-hover:scale-105 transition-transform duration-300">

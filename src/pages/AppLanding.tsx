@@ -61,7 +61,7 @@ const AppLanding = () => {
       </main>
 
       {/* Footer */}
-      <footer className="bg-foreground text-background py-8">
+      <footer className="bg-[#080b14] border-t border-border/60 text-muted-foreground py-8">
         <div className="container mx-auto px-4 text-center">
           <p className="text-sm opacity-70">
             © {new Date().getFullYear()} {app.name} — Lubatec. {language === 'pt' ? 'Todos os direitos reservados.' : 'All rights reserved.'}

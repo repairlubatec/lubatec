@@ -1,11 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
-
 @layer base {
   :root {
+    /* ===== Dark premium theme (default) ===== */
+    --background: 224 40% 5%;
+    --foreground: 210 40% 98%;
+
+    --card: 224 36% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 224 36% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 199 89% 48%;
+    --primary-foreground: 224 40% 5%;
+
+    --secondary: 222 30% 14%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 222 30% 14%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 199 60% 16%;
+    --accent-foreground: 199 90% 72%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 25% 17%;
+    --input: 222 25% 17%;
+    --ring: 199 89% 48%;
+
+    --radius: 0.75rem;
+
+    /* Custom design tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(199, 89%, 48%) 0%, hsl(262, 80%, 62%) 100%);
+    --gradient-hero: radial-gradient(ellipse 80% 60% at 50% -10%, hsl(199, 89%, 48% / 0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 90% 20%, hsl(262, 80%, 62% / 0.12) 0%, transparent 60%),
+      linear-gradient(180deg, hsl(224, 40%, 5%) 0%, hsl(224, 40%, 7%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(224, 36%, 10%) 0%, hsl(224, 36%, 7%) 100%);
+    --gradient-dark: linear-gradient(135deg, hsl(224, 40%, 5%) 0%, hsl(224, 36%, 10%) 100%);
+
+    --shadow-soft: 0 4px 20px -4px hsl(199 89% 48% / 0.25);
+    --shadow-card: 0 10px 40px -10px hsl(0 0% 0% / 0.5);
+    --shadow-glow: 0 0 60px -10px hsl(199 89% 48% / 0.35);
+
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    --sidebar-background: 224 40% 5%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 199 89% 48%;
+    --sidebar-primary-foreground: 224 40% 5%;
+    --sidebar-accent: 222 30% 14%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 222 25% 17%;
+    --sidebar-ring: 199 89% 48%;
+  }
+
+  /* ===== Light theme (optional) ===== */
+  .light {
     --background: 210 40% 98%;
     --foreground: 222 47% 11%;
 
@@ -34,59 +92,14 @@
     --input: 214 32% 91%;
     --ring: 201 96% 40%;
 
-    --radius: 0.75rem;
-
-    /* Custom design tokens */
     --gradient-primary: linear-gradient(135deg, hsl(201, 96%, 40%) 0%, hsl(201, 96%, 32%) 100%);
     --gradient-hero: linear-gradient(180deg, hsl(210, 40%, 98%) 0%, hsl(201, 100%, 97%) 100%);
     --gradient-card: linear-gradient(145deg, hsl(0, 0%, 100%) 0%, hsl(210, 40%, 98%) 100%);
     --gradient-dark: linear-gradient(135deg, hsl(222, 47%, 11%) 0%, hsl(222, 47%, 18%) 100%);
-    
+
     --shadow-soft: 0 4px 20px -4px hsl(201 96% 40% / 0.15);
     --shadow-card: 0 10px 40px -10px hsl(222 47% 11% / 0.1);
     --shadow-glow: 0 0 60px -10px hsl(201 96% 40% / 0.3);
-
-    --font-heading: 'Outfit', sans-serif;
-    --font-body: 'Inter', sans-serif;
-
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222 47% 8%;
-    --foreground: 210 40% 98%;
-
-    --card: 222 47% 11%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222 47% 11%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 201 96% 50%;
-    --primary-foreground: 222 47% 11%;
-
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
-
-    --accent: 201 100% 15%;
-    --accent-foreground: 201 96% 70%;
-
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 201 96% 50%;
   }
 }
 
@@ -110,6 +123,11 @@ img[src*="lovable"] {
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
+  }
+
+  ::selection {
+    background: hsl(199, 89%, 48% / 0.35);
+    color: hsl(210, 40%, 98%);
   }
 }
 
@@ -145,6 +163,17 @@ img[src*="lovable"] {
   .text-gradient {
     @apply bg-clip-text text-transparent;
     background-image: var(--gradient-primary);
+  }
+
+  .border-glow {
+    border: 1px solid hsl(199 89% 48% / 0.25);
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(hsl(210 40% 98% / 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(210 40% 98% / 0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
   }
 }
 

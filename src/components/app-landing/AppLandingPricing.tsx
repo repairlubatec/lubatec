@@ -32,7 +32,7 @@ const AppLandingPricing = ({ app, language }: Props) => {
               }`}
             >
               {plan.highlighted && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-white text-foreground text-xs font-bold px-4 py-1 rounded-full shadow">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-white text-background text-xs font-bold px-4 py-1 rounded-full shadow">
                   {language === 'pt' ? '⭐ Popular' : '⭐ Popular'}
                 </div>
               )}
@@ -60,7 +60,7 @@ const AppLandingPricing = ({ app, language }: Props) => {
               <Button
                 className={`w-full ${
                   plan.highlighted
-                    ? 'bg-white text-foreground hover:bg-white/90'
+                    ? 'bg-white text-background hover:bg-white/90'
                     : ''
                 }`}
                 variant={plan.highlighted ? 'default' : 'outline'}
