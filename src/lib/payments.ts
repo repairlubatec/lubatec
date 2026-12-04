@@ -18,22 +18,42 @@ const PAYONEER_PLAN_LINKS: Record<PlanId, string> = {
   premium: env.VITE_PAYONEER_URL_PREMIUM || '',
 };
 
-const PAYONEER_SERVICE_LINKS: Record<ServiceId, string> = {
+/**
+ * Links de checkout por serviço (opcionais).
+ * Serviços sem link configurado caem no formulário de contato.
+ * Use Partial para permitir adicionar apenas os que têm link Payoneer.
+ */
+const PAYONEER_SERVICE_LINKS: Partial<Record<ServiceId, string>> = {
+  'app-android-basic': env.VITE_PAYONEER_URL_APP_ANDROID_BASIC || '',
+  'app-ios-basic': env.VITE_PAYONEER_URL_APP_IOS_BASIC || '',
+  'app-android-ios': env.VITE_PAYONEER_URL_APP_ANDROID_IOS || '',
+  'app-empresarial': env.VITE_PAYONEER_URL_APP_EMPRESARIAL || '',
+  'app-painel': env.VITE_PAYONEER_URL_APP_PAINEL || '',
+  'app-avancado': env.VITE_PAYONEER_URL_APP_AVANCADO || '',
   landing: env.VITE_PAYONEER_URL_LANDING || '',
-  websites: env.VITE_PAYONEER_URL_WEBSITES || '',
-  ecommerce: env.VITE_PAYONEER_URL_ECOMMERCE || '',
-  systems: env.VITE_PAYONEER_URL_SYSTEMS || '',
-  automation: env.VITE_PAYONEER_URL_AUTOMATION || '',
-  apps: env.VITE_PAYONEER_URL_APPS || '',
-  desktop: env.VITE_PAYONEER_URL_DESKTOP || '',
+  'website-institucional': env.VITE_PAYONEER_URL_WEBSITE_INSTITUCIONAL || '',
+  'website-empresarial': env.VITE_PAYONEER_URL_WEBSITE_EMPRESARIAL || '',
+  'loja-virtual': env.VITE_PAYONEER_URL_LOJA_VIRTUAL || '',
   booking: env.VITE_PAYONEER_URL_BOOKING || '',
+  'sistema-gestao': env.VITE_PAYONEER_URL_SISTEMA_GESTAO || '',
+  'sistema-erp': env.VITE_PAYONEER_URL_SISTEMA_ERP || '',
+  automation: env.VITE_PAYONEER_URL_AUTOMATION || '',
+  desktop: env.VITE_PAYONEER_URL_DESKTOP || '',
   graphics: env.VITE_PAYONEER_URL_GRAPHICS || '',
+  seo: env.VITE_PAYONEER_URL_SEO || '',
+  marketing: env.VITE_PAYONEER_URL_MARKETING || '',
+  ai: env.VITE_PAYONEER_URL_AI || '',
+  maintenance: env.VITE_PAYONEER_URL_MAINTENANCE || '',
+  cloud: env.VITE_PAYONEER_URL_CLOUD || '',
+  data: env.VITE_PAYONEER_URL_DATA || '',
+  uiux: env.VITE_PAYONEER_URL_UIUX || '',
+  api: env.VITE_PAYONEER_URL_API || '',
 };
 
 export const isPaymentConfigured = (): boolean =>
   Object.values(PAYONEER_PLAN_LINKS).some(Boolean);
 
-function openPaymentLink(url: string, onNotConfigured?: () => void): void {
+function openPaymentLink(url: string | undefined, onNotConfigured?: () => void): void {
   if (!url) {
     onNotConfigured?.();
     return;

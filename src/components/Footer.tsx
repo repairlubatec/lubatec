@@ -6,11 +6,11 @@ const Footer = () => {
   const { language, setLanguage, t } = useLanguage();
 
   const serviceLinks = [
-    'services.websites.title',
-    'services.apps.title',
+    'services.websiteInstitucional.title',
+    'services.appAndroidIos.title',
     'services.desktop.title',
     'services.automation.title',
-    'services.ecommerce.title',
+    'services.lojaVirtual.title',
   ];
 
   const companyLinks = [

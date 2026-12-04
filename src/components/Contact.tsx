@@ -13,7 +13,7 @@ import {
 const Contact = () => {
   const { t, language } = useLanguage();
   const { toast } = useToast();
-  const [formData, setFormData] = useState({ name: '', email: '', service: 'websites', budget: '2', message: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', service: 'website-institucional', budget: '2', message: '' });
 
   useEffect(() => {
     const handleServiceRequest = (event: Event) => {
@@ -41,7 +41,7 @@ const Contact = () => {
 
     window.open(`https://wa.me/244921346544?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
     toast({ title: t('contact.form.success'), description: t('contact.form.successDescription') });
-    setFormData({ name: '', email: '', service: 'websites', budget: '2', message: '' });
+    setFormData({ name: '', email: '', service: 'website-institucional', budget: '2', message: '' });
   };
 
   const contactInfo = [
