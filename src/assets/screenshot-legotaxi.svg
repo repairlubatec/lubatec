@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 600" width="300" height="600">
+  <rect width="300" height="600" rx="32" fill="#0f172a"/>
+  <rect x="10" y="10" width="280" height="580" rx="26" fill="#f8fafc"/>
+  <rect x="10" y="10" width="280" height="90" rx="26" fill="#f59e0b"/>
+  <text x="150" y="55" text-anchor="middle" fill="#0f172a" font-family="Arial, sans-serif" font-size="22" font-weight="bold">LegoTaxi</text>
+  <text x="150" y="78" text-anchor="middle" fill="#78350f" font-family="Arial, sans-serif" font-size="11">O seu taxi, a um toque</text>
+  <rect x="28" y="125" width="244" height="70" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <circle cx="55" cy="160" r="10" fill="#f59e0b"/>
+  <text x="78" y="155" fill="#0f172a" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Onde está?</text>
+  <text x="78" y="175" fill="#64748b" font-family="Arial, sans-serif" font-size="11">Localização actual (GPS)</text>
+  <rect x="28" y="210" width="244" height="70" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <circle cx="55" cy="245" r="10" fill="#2563eb"/>
+  <text x="78" y="240" fill="#0f172a" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Para onde vai?</text>
+  <text x="78" y="260" fill="#64748b" font-family="Arial, sans-serif" font-size="11">Escolha o seu destino</text>
+  <rect x="28" y="300" width="244" height="120" rx="12" fill="#e2e8f0" stroke="#cbd5e1"/>
+  <path d="M40 390 Q90 330 140 370 T260 330" stroke="#94a3b8" stroke-width="3" fill="none"/>
+  <circle cx="150" cy="355" r="9" fill="#f59e0b"/>
+  <text x="150" y="470" text-anchor="middle" fill="#0f172a" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Pedir um taxi</text>
+  <rect x="28" y="490" width="244" height="54" rx="27" fill="#f59e0b"/>
+  <text x="150" y="523" text-anchor="middle" fill="#0f172a" font-family="Arial, sans-serif" font-size="16" font-weight="bold">Confirmar viagem</text>
+</svg>

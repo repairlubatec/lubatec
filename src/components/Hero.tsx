@@ -15,7 +15,7 @@ const Hero = () => {
 
   const stats = [
     { value: '50+', labelKey: 'hero.stat.1' },
-    { value: '8+', labelKey: 'hero.stat.2' },
+    { value: '9+', labelKey: 'hero.stat.2' },
     { value: '100%', labelKey: 'hero.stat.3' },
     { value: '3+', labelKey: 'hero.stat.4' },
   ];

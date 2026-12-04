@@ -2,10 +2,13 @@ import { useEffect, useState } from 'react';
 import { ArrowUpRight, Clock3, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
-import { SERVICE_REQUEST_EVENT, servicesCatalog, ServiceId } from '@/data/servicesCatalog';
-
-const formatPrice = (price: number) =>
-  new Intl.NumberFormat('en-US').format(price);
+import {
+  SERVICE_REQUEST_EVENT,
+  formatServiceDeposit,
+  formatServicePrice,
+  servicesCatalog,
+  ServiceId,
+} from '@/data/servicesCatalog';
 
 const Contact = () => {
   const { t, language } = useLanguage();
@@ -30,10 +33,11 @@ const Contact = () => {
     const selectedService = servicesCatalog.find((item) => item.id === formData.service);
     const service = selectedService ? t(selectedService.titleKey) : t('contact.form.service.other');
     const budget = t(`contact.form.budget.${formData.budget}`);
-    const deposit = selectedService ? Math.round((selectedService.price * selectedService.depositPercent) / 100) : 0;
+    const price = selectedService ? formatServicePrice(selectedService, language) : '—';
+    const deposit = selectedService ? formatServiceDeposit(selectedService, language) : '—';
     const message = language === 'pt'
-      ? [`Olá, LubaTech! Gostaria de falar sobre um projeto.`, '', `Nome: ${formData.name}`, `Email: ${formData.email}`, `Serviço: ${service}`, `Valor do projeto: $${formatPrice(selectedService?.price || 0)}`, `Entrada (50%): $${deposit} para iniciar`, `Orçamento: ${budget}`, '', formData.message].join('\n')
-      : [`Hello, LubaTech! I would like to discuss a project.`, '', `Name: ${formData.name}`, `Email: ${formData.email}`, `Service: ${service}`, `Project value: $${formatPrice(selectedService?.price || 0)}`, `Deposit (50%): $${deposit} to start`, `Budget: ${budget}`, '', formData.message].join('\n');
+      ? [`Olá, LubaTech! Gostaria de falar sobre um projeto.`, '', `Nome: ${formData.name}`, `Email: ${formData.email}`, `Serviço: ${service}`, `Valor do projeto: ${price}`, `Entrada (50%): ${deposit} para iniciar`, `Orçamento: ${budget}`, '', formData.message].join('\n')
+      : [`Hello, LubaTech! I would like to discuss a project.`, '', `Name: ${formData.name}`, `Email: ${formData.email}`, `Service: ${service}`, `Project value: ${price}`, `Deposit (50%): ${deposit} to start`, `Budget: ${budget}`, '', formData.message].join('\n');
 
     window.open(`https://wa.me/244921346544?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
     toast({ title: t('contact.form.success'), description: t('contact.form.successDescription') });

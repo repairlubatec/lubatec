@@ -5,6 +5,7 @@ import Companies from '@/components/Companies';
 import Process from '@/components/Process';
 import Pricing from '@/components/Pricing';
 import About from '@/components/About';
+import TechStack from '@/components/TechStack';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 
@@ -19,6 +20,7 @@ const Index = () => {
         <Process />
         <Pricing />
         <About />
+        <TechStack />
         <Contact />
       </main>
       <Footer />

@@ -1,10 +1,10 @@
 import { AppSalesData } from '@/data/appSalesData';
-import { Apple, BarChart3, Bell, BookOpen, Building2, Calendar, ChartLine, CloudSun, Dumbbell, FileText, Heart, Music, Search, Sprout, Target, Timer, Tractor, TrendingUp, Users } from 'lucide-react';
+import { Apple, BarChart3, Bell, BookOpen, Building2, Calendar, Car, ChartLine, CloudSun, Dumbbell, FileText, Heart, MapPin, Music, Navigation, Search, Sprout, Target, Timer, Tractor, TrendingUp, Users, Wallet } from 'lucide-react';
 
 const iconMap: Record<string, React.ElementType> = {
-  Apple, BarChart3, Bell, BookOpen, Building2, Calendar, ChartLine, CloudSun,
-  Dumbbell, FileText, Heart, Music, Search, Sprout, Target, Timer, Tractor,
-  TrendingUp, Users,
+  Apple, BarChart3, Bell, BookOpen, Building2, Calendar, Car, ChartLine, CloudSun,
+  Dumbbell, FileText, Heart, MapPin, Music, Navigation, Search, Sprout, Target,
+  Timer, Tractor, TrendingUp, Users, Wallet,
 };
 
 interface Props {

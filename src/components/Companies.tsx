@@ -53,7 +53,7 @@ const Companies = () => {
                 <h3 className="mt-5 font-heading text-xl font-semibold tracking-[-0.03em] text-white">{app.name}</h3>
                 <p className="mt-2 min-h-10 text-sm leading-6 text-white/60">{app.tagline[language]}</p>
                 <div className="mt-5 flex items-center gap-2 border-t border-white/10 pt-4 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-white/60">
-                  <span>{app.appStoreUrl === '#' ? t('apps.comingSoon') : 'iOS'}</span>
+                  <span>{app.appStoreUrl !== '#' ? 'iOS' : (app.webAppUrl ? (language === 'pt' ? 'Web' : 'Web') : t('apps.comingSoon'))}</span>
                   <span className="h-1 w-1 rounded-full bg-white/25" />
                   <span>{language === 'pt' ? 'Produto digital' : 'Digital product'}</span>
                   {app.paidPrice && <span className="ml-auto normal-case tracking-normal text-white/65">{app.paidPrice}</span>}

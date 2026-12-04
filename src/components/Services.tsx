@@ -1,22 +1,36 @@
 import {
   ArrowRight,
   ArrowUpRight,
+  BarChart3,
+  Bot,
   CalendarCheck,
+  Cloud,
+  Code2,
   Globe,
   LayoutDashboard,
   LayoutTemplate,
   Monitor,
   Palette,
+  Search,
+  Settings2,
   ShoppingCart,
   Smartphone,
+  TrendingUp,
+  Wrench,
   Workflow,
 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
 import { checkoutService } from '@/lib/payments';
-import { SERVICE_REQUEST_EVENT, servicesCatalog, ServiceId } from '@/data/servicesCatalog';
+import {
+  SERVICE_REQUEST_EVENT,
+  formatServiceDeposit,
+  formatServicePrice,
+  servicesCatalog,
+  ServiceId,
+} from '@/data/servicesCatalog';
 
-const serviceIcons = {
+const serviceIcons: Record<ServiceId, typeof Globe> = {
   landing: LayoutTemplate,
   websites: Globe,
   ecommerce: ShoppingCart,
@@ -26,14 +40,19 @@ const serviceIcons = {
   desktop: Monitor,
   booking: CalendarCheck,
   graphics: Palette,
+  seo: Search,
+  marketing: TrendingUp,
+  ai: Bot,
+  maintenance: Wrench,
+  cloud: Cloud,
+  data: BarChart3,
+  uiux: Settings2,
+  api: Code2,
 };
 
 const Services = () => {
   const { t, language } = useLanguage();
   const { toast } = useToast();
-
-  const formatPrice = (price: number) =>
-    new Intl.NumberFormat(language === 'pt' ? 'pt-BR' : 'en-US').format(price);
 
   const handleRequest = (service: ServiceId) => {
     void checkoutService(service, () => {
@@ -87,10 +106,12 @@ const Services = () => {
                     {t('services.from')}
                   </p>
                   <p className="mt-1 font-heading text-3xl font-semibold tracking-[-0.045em] text-[#101828]">
-                    ${formatPrice(service.price)}
+                    {formatServicePrice(service, language)}
                   </p>
                   <p className="mt-1 text-xs text-[#475467]">
-                    {t('services.deposit', { percent: service.depositPercent })}
+                    {language === 'pt'
+                      ? `Entrada: ${formatServiceDeposit(service, language)} para iniciar`
+                      : `Deposit: ${formatServiceDeposit(service, language)} to start`}
                   </p>
                   <button
                     type="button"

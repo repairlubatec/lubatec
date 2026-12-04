@@ -6,6 +6,7 @@ import screenshotEmpregaja from '@/assets/screenshot-empregaja.jpg';
 import screenshotBibleMaster from '@/assets/screenshot-bible-master.jpg';
 import screenshotD3cide4Me from '@/assets/screenshot-d3cide4me.jpg';
 import screenshotBrainlytics from '@/assets/screenshot-brainlytics.jpg';
+import screenshotLegotaxi from '@/assets/screenshot-legotaxi.svg';
 
 import metafitNutriLogo from '@/assets/metafit-nutri-logo.png';
 import shekinahLogo from '@/assets/shekinah-logo.png';
@@ -15,6 +16,7 @@ import empregajaLogo from '@/assets/empregaja-logo.png';
 import bibleMasterLogo from '@/assets/bible-master-logo.png';
 import d3cide4meLogo from '@/assets/d3cide4me-logo.png';
 import brainlyticsLogo from '@/assets/brainlytics-logo.png';
+import legotaxiLogo from '@/assets/legotaxi-logo.svg';
 
 export interface AppFeature {
   icon: string;
@@ -49,6 +51,8 @@ export interface AppSalesData {
   textColor: string;
   playStoreUrl: string;
   appStoreUrl: string;
+  /** Link da versão web do app hospedada na Vercel (botão Google Play). */
+  webAppUrl?: string;
   playStoreComingSoon?: boolean;
   missionStatement?: { pt: string; en: string };
   paidPrice?: string;
@@ -60,6 +64,7 @@ export interface AppSalesData {
 export const appsData: AppSalesData[] = [
   {
     slug: 'bible-master-global',
+    webAppUrl: 'https://bibliemaster.vercel.app',
     name: 'Bible Master Global',
     logo: bibleMasterLogo,
     tagline: {
@@ -99,6 +104,7 @@ export const appsData: AppSalesData[] = [
   },
   {
     slug: 'metafit-nutri',
+    webAppUrl: 'https://metafitnutri.vercel.app',
     name: 'MetaFit Nutri',
     logo: metafitNutriLogo,
     tagline: {
@@ -114,7 +120,7 @@ export const appsData: AppSalesData[] = [
     colorTo: 'to-cyan-500',
     textColor: 'text-sky-600',
     playStoreUrl: '#',
-    appStoreUrl: 'https://apps.apple.com/app/id6759561605',
+    appStoreUrl: 'https://apps.apple.com/app/id6756487211',
     playStoreComingSoon: true,
     features: [
       { icon: 'Apple', title: { pt: 'Contador de Calorias', en: 'Calorie Counter' }, description: { pt: 'Registe refeições e acompanhe sua ingestão calórica diária.', en: 'Log meals and track your daily calorie intake.' } },
@@ -135,6 +141,7 @@ export const appsData: AppSalesData[] = [
   },
   {
     slug: 'deus-vivo-shekinah',
+    webAppUrl: 'https://shekinah.vercel.app',
     name: 'Igreja Deus Vivo Shekinah',
     logo: shekinahLogo,
     tagline: {
@@ -150,7 +157,7 @@ export const appsData: AppSalesData[] = [
     colorTo: 'to-violet-600',
     textColor: 'text-purple-600',
     playStoreUrl: '#',
-    appStoreUrl: 'https://apps.apple.com/app/id6758389765',
+    appStoreUrl: 'https://apps.apple.com/app/id6757099281',
     playStoreComingSoon: true,
     features: [
       { icon: 'BookOpen', title: { pt: 'Devocional Diário', en: 'Daily Devotional' }, description: { pt: 'Mensagens inspiradoras todos os dias.', en: 'Inspiring messages every day.' } },
@@ -171,6 +178,7 @@ export const appsData: AppSalesData[] = [
   },
   {
     slug: 'ruralpro',
+    webAppUrl: 'https://ruralpro.vercel.app',
     name: 'Rural Pro',
     logo: ruralproLogo,
     tagline: {
@@ -207,6 +215,7 @@ export const appsData: AppSalesData[] = [
   },
   {
     slug: 'd3cide-4-me',
+    webAppUrl: 'https://d3cide4me.vercel.app',
     name: 'D3cide 4 Me',
     logo: d3cide4meLogo,
     tagline: {
@@ -241,6 +250,7 @@ export const appsData: AppSalesData[] = [
   },
   {
     slug: 'brainlytics',
+    webAppUrl: 'https://brainlytics-beryl.vercel.app',
     name: 'Brainlytics',
     logo: brainlyticsLogo,
     tagline: {
@@ -256,7 +266,7 @@ export const appsData: AppSalesData[] = [
     colorTo: 'to-purple-900',
     textColor: 'text-violet-600',
     playStoreUrl: '#',
-    appStoreUrl: 'https://apps.apple.com/app/id6759561600',
+    appStoreUrl: 'https://apps.apple.com/app/id6760119143',
     playStoreComingSoon: true,
     features: [
       { icon: 'Brain', title: { pt: 'Jogos Cognitivos', en: 'Cognitive Games' }, description: { pt: 'Desafios diários para estimular diferentes áreas do cérebro.', en: 'Daily challenges to stimulate different brain areas.' } },
@@ -277,6 +287,7 @@ export const appsData: AppSalesData[] = [
   },
   {
     slug: 'metafit-pro',
+    webAppUrl: 'https://metafitpro.vercel.app',
     name: 'MetaFit Pro',
     logo: metafitProLogo,
     tagline: {
@@ -313,6 +324,7 @@ export const appsData: AppSalesData[] = [
   },
   {
     slug: 'empregaja',
+    webAppUrl: 'https://empregaja.vercel.app',
     name: 'EmpregaJá',
     logo: empregajaLogo,
     tagline: {
@@ -345,6 +357,42 @@ export const appsData: AppSalesData[] = [
       { name: 'Fernanda A.', role: { pt: 'Recém-Formada', en: 'Recent Graduate' }, text: { pt: 'Encontrei meu primeiro emprego em 2 semanas pelo EmpregaJá!', en: 'I found my first job in 2 weeks through EmpregaJá!' }, rating: 5 },
       { name: 'Empresa TechAngola', role: { pt: 'Recrutador', en: 'Recruiter' }, text: { pt: 'A melhor plataforma para encontrar talentos em Angola.', en: 'The best platform to find talent in Angola.' }, rating: 5 },
       { name: 'Manuel G.', role: { pt: 'Engenheiro', en: 'Engineer' }, text: { pt: 'Interface simples e vagas reais. Recomendo a todos.', en: 'Simple interface and real jobs. I recommend it to everyone.' }, rating: 4 },
+    ],
+  },
+  {
+    slug: 'legotaxi',
+    name: 'LegoTaxi',
+    logo: legotaxiLogo,
+    webAppUrl: 'https://legotaxi.vercel.app',
+    tagline: {
+      pt: 'O seu taxi, a um toque',
+      en: 'Your ride, one tap away',
+    },
+    description: {
+      pt: 'Peça um taxi em segundos, acompanhe o motorista em tempo real e pague com segurança. Mobilidade simples, feita para Angola.',
+      en: 'Request a ride in seconds, track your driver in real time and pay securely. Simple mobility, built for Angola.',
+    },
+    screenshot: screenshotLegotaxi,
+    colorFrom: 'from-amber-500',
+    colorTo: 'to-slate-900',
+    textColor: 'text-amber-600',
+    playStoreUrl: '#',
+    appStoreUrl: '#',
+    playStoreComingSoon: true,
+    features: [
+      { icon: 'MapPin', title: { pt: 'Pedido com GPS', en: 'GPS-based request' }, description: { pt: 'O app encontra a sua localização automaticamente.', en: 'The app finds your location automatically.' } },
+      { icon: 'Car', title: { pt: 'Motoristas verificados', en: 'Verified drivers' }, description: { pt: 'Viaje com segurança com motoristas confirmados.', en: 'Travel safely with verified drivers.' } },
+      { icon: 'Navigation', title: { pt: 'Acompanhamento em tempo real', en: 'Real-time tracking' }, description: { pt: 'Veja onde está o seu taxi a qualquer momento.', en: 'See where your ride is at any moment.' } },
+      { icon: 'Wallet', title: { pt: 'Pagamento seguro', en: 'Secure payment' }, description: { pt: 'Pague na app com métodos seguros e transparentes.', en: 'Pay in-app with secure, transparent methods.' } },
+    ],
+    plans: [
+      { name: { pt: 'Passageiro', en: 'Passenger' }, price: '0 Kz', period: { pt: 'Sempre grátis', en: 'Always free' }, highlighted: true, features: [{ pt: 'Pedir taxi', en: 'Request a ride' }, { pt: 'Acompanhar motorista', en: 'Track your driver' }, { pt: 'Pagamento seguro', en: 'Secure payment' }] },
+      { name: { pt: 'Motorista Parceiro', en: 'Partner Driver' }, price: 'Grátis', period: { pt: 'Para aderir', en: 'To join' }, features: [{ pt: 'Receber pedidos', en: 'Receive ride requests' }, { pt: 'Ganhos transparentes', en: 'Transparent earnings' }, { pt: 'Suporte dedicado', en: 'Dedicated support' }] },
+    ],
+    testimonials: [
+      { name: 'Joana P.', role: { pt: 'Passageira', en: 'Passenger' }, text: { pt: 'Finalmente um taxi app simples e rápido em Angola!', en: 'Finally a simple, fast taxi app in Angola!' }, rating: 5 },
+      { name: 'Miguel A.', role: { pt: 'Motorista', en: 'Driver' }, text: { pt: 'Os pedidos chegam rápido e os ganhos são claros.', en: 'Requests come quickly and earnings are clear.' }, rating: 5 },
+      { name: 'Ana R.', role: { pt: 'Utilizadora', en: 'User' }, text: { pt: 'Acompanho o motorista no mapa. Muito tranquilo.', en: 'I track the driver on the map. Very reassuring.' }, rating: 4 },
     ],
   },
 ];
