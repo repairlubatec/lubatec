@@ -1,10 +1,10 @@
-import { ArrowRight, ArrowUpRight, Check, ShieldCheck } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, CreditCard, Landmark, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
 import { checkoutPlan, isPaymentConfigured, PlanId } from '@/lib/payments';
 
 const Pricing = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { toast } = useToast();
 
   const handleCheckout = (plan: PlanId) => {
@@ -131,6 +131,42 @@ const Pricing = () => {
             {t('pricing.configuration')}
           </p>
         )}
+
+        {/* Métodos de pagamento */}
+        <div className="mt-12 rounded-2xl border border-[#dfe3e8] bg-[#f9fafb] p-6 sm:p-8">
+          <h3 className="font-heading text-lg font-semibold tracking-[-0.025em]">{t('pricing.payments.title')}</h3>
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            <div className="rounded-xl border border-[#eaecf0] bg-white p-5">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#eff4ff] text-[#2563eb]">
+                  <Landmark size={19} strokeWidth={1.8} />
+                </span>
+                <p className="font-heading text-sm font-semibold text-[#101828]">{t('pricing.payments.kz')}</p>
+              </div>
+              <div className="mt-4 rounded-lg bg-[#f2f4f7] px-4 py-3">
+                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-[#667085]">IBAN</p>
+                <p className="mt-1 break-all font-mono text-base font-semibold text-[#101828]">0055 0000 8438 8152 1019 5</p>
+                <p className="mt-1 text-sm text-[#475467]">Repair Lubatec</p>
+              </div>
+              <p className="mt-3 text-xs leading-5 text-[#667085]">{t('pricing.payments.kz.note')}</p>
+            </div>
+
+            <div className="rounded-xl border border-[#eaecf0] bg-white p-5">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#eff4ff] text-[#2563eb]">
+                  <CreditCard size={19} strokeWidth={1.8} />
+                </span>
+                <p className="font-heading text-sm font-semibold text-[#101828]">{t('pricing.payments.international')}</p>
+              </div>
+              <div className="mt-4 rounded-lg bg-[#f2f4f7] px-4 py-3">
+                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-[#667085]">Payoneer</p>
+                <p className="mt-1 text-base font-semibold text-[#101828]">{language === 'pt' ? 'Pagamento seguro internacional' : 'Secure international payment'}</p>
+                <p className="mt-1 text-sm text-[#475467]">repairlubatec@gmail.com</p>
+              </div>
+              <p className="mt-3 text-xs leading-5 text-[#667085]">{t('pricing.payments.international.note')}</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
